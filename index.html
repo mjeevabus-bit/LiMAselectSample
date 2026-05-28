@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiMA 永續選品型錄 - 傳承部落智慧，定義企業永續新高度</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f1115',
+                            card: '#181b21',
+                            green: '#10b981',
+                            'green-hover': '#059669',
+                            muted: '#9ca3af'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Noto Sans TC & Noto Serif TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0f1115;
+            color: #f3f4f6;
+            scroll-behavior: smooth;
+        }
+        .serif-font {
+            font-family: 'Noto Serif TC', serif;
+        }
+        /* 隱藏捲軸但保有滾動功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- 頂部宣傳公告欄 Sustainability Notification Bar -->
+    <div class="bg-brand-green/10 text-brand-green border-b border-brand-green/20 py-2.5 text-center text-xs font-semibold px-4 tracking-wider">
+        <p id="top-bar-text" data-i18n="top-bar-announce">🌿 臺灣原鄉綠色採購首選：每一筆選品訂購皆支持部落共創與林下永續生態發展</p>
+    </div>
+
+    <!-- 導覽列 Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- LOGO -->
+            <a href="#home" class="flex items-center space-x-3 group">
+                <span class="text-2xl font-black tracking-wider text-white flex items-center">
+                    L<span class="text-brand-green">I</span>MA
+                    <span class="text-[10px] tracking-normal bg-zinc-800 text-brand-green px-2 py-0.5 rounded ml-2.5 font-normal" data-i18n="nav-badge">B2B 貿易賦能</span>
+                </span>
+            </a>
+
+            <!-- 桌上型選單 -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#home" class="nav-link text-white hover:text-brand-green transition-colors py-2 border-b-2 border-transparent" data-route="home" data-i18n="nav-home">首頁</a>
+                <a href="#about" class="nav-link text-zinc-400 hover:text-brand-green transition-colors py-2 border-b-2 border-transparent" data-route="about" data-i18n="nav-about">品牌起源</a>
+                <a href="#catalog" class="nav-link text-zinc-400 hover:text-brand-green transition-colors py-2 border-b-2 border-transparent" data-route="catalog" data-i18n="nav-catalog">選品型錄</a>
+                <a href="#services" class="nav-link text-zinc-400 hover:text-brand-green transition-colors py-2 border-b-2 border-transparent" data-route="services" data-i18n="nav-services">經貿服務</a>
+                <a href="#contact" class="nav-link text-zinc-400 hover:text-brand-green transition-colors py-2 border-b-2 border-transparent" data-route="contact" data-i18n="nav-contact">聯絡我們</a>
+            </nav>
+
+            <!-- 右側語系切換與預約顧問 -->
+            <div class="flex items-center space-x-4">
+                <!-- 語系按鈕 -->
+                <button onclick="toggleLanguage()" class="flex items-center space-x-1.5 border border-zinc-850 hover:border-brand-green bg-zinc-900/80 text-zinc-300 hover:text-white px-3.5 py-2 rounded-full transition-all text-xs font-bold">
+                    <i data-lucide="globe" class="w-3.5 h-3.5 text-brand-green"></i>
+                    <span id="lang-btn-text">English</span>
+                </button>
+                <button onclick="openConsultingModal()" class="hidden sm:flex items-center space-x-2 bg-brand-green hover:bg-brand-green-hover text-zinc-950 font-bold px-5 py-2.5 rounded-full transition-all hover:scale-105 shadow-lg shadow-brand-green/20 text-sm">
+                    <span data-i18n="btn-consult">預約採購諮詢</span>
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                </button>
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-zinc-400 hover:text-white transition-colors" aria-label="切換選單">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 border-b border-zinc-900 px-4 pt-2 pb-6 space-y-3">
+            <a href="#home" class="mobile-nav-link block text-lg font-medium py-2 text-white" data-route="home" data-i18n="nav-home">首頁</a>
+            <a href="#about" class="mobile-nav-link block text-lg font-medium py-2 text-zinc-400" data-route="about" data-i18n="nav-about">品牌起源</a>
+            <a href="#catalog" class="mobile-nav-link block text-lg font-medium py-2 text-zinc-400" data-route="catalog" data-i18n="nav-catalog">選品型錄</a>
+            <a href="#services" class="mobile-nav-link block text-lg font-medium py-2 text-zinc-400" data-route="services" data-i18n="nav-services">經貿服務</a>
+            <a href="#contact" class="mobile-nav-link block text-lg font-medium py-2 text-zinc-400" data-route="contact" data-i18n="nav-contact">聯絡我們</a>
+            <div class="pt-4 border-t border-zinc-800 flex flex-col gap-3">
+                <button onclick="openConsultingModal()" class="w-full flex items-center justify-center space-x-2 bg-brand-green text-zinc-950 font-bold py-3 rounded-full">
+                    <span data-i18n="btn-consult">預約採購諮詢</span>
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 頁面容器 Page Containers -->
+    <main class="flex-grow">
+        
+        <!--================ [1] 首頁 HOME ================-->
+        <section id="page-home" class="page-container">
+            <!-- Hero Banner 區塊 -->
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero 左側文字 -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="inline-flex items-center space-x-2 bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-full text-xs text-brand-green font-medium">
+                        <span class="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+                        <span data-i18n="hero-tagline">從文化轉譯邁向國際經貿 · 賦能企業採購永續指標</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white serif-font" data-i18n="hero-title">
+                        傳承部落智慧<br>
+                        <span class="text-brand-green">定義企業永續新高度</span>
+                    </h1>
+                    <p class="text-zinc-400 text-lg leading-relaxed max-w-xl" data-i18n="hero-desc">
+                        LiMA 匯聚來自全台原民部落及友善土地的低碳選品。透過虛實通路與 B2B 貿易賦能，將原民工藝的精湛品質，轉化為守護山林與文化傳承的具體能量。
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#catalog" class="bg-brand-green hover:bg-brand-green-hover text-zinc-950 font-extrabold px-8 py-4 rounded-full transition-all hover:scale-105 shadow-lg shadow-brand-green/15 text-center flex items-center justify-center space-x-2">
+                            <span data-i18n="btn-hero-catalog">瀏覽永續型錄</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#about" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white font-bold px-8 py-4 rounded-full transition-all text-center flex items-center justify-center space-x-2">
+                            <span data-i18n="btn-hero-about">了解品牌起源</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero 右側：互動式永續選品輪播 -->
+                <div class="lg:col-span-5 relative w-full aspect-[4/5] bg-brand-card rounded-3xl overflow-hidden border border-zinc-800 group shadow-2xl">
+                    <div class="absolute inset-0">
+                        <img id="hero-feature-img" src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=800" alt="LiMA精選" class="w-full h-full object-cover opacity-90 transition-all duration-700 ease-out transform group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-zinc-950/40 to-transparent"></div>
+                    </div>
+
+                    <!-- 亮點廠商卡片內容 -->
+                    <div class="absolute bottom-0 inset-x-0 p-6 sm:p-8 space-y-4">
+                        <div class="inline-block bg-brand-green/10 border border-brand-green/30 backdrop-blur-md px-3 py-1 rounded-full text-xs text-brand-green font-semibold">
+                            <span data-i18n="highlight-tag">Highlight 亮點廠商</span> · <span id="hero-feature-badge">環境永續</span>
+                        </div>
+                        <h3 id="hero-feature-title" class="text-2xl sm:text-3xl font-extrabold text-white serif-font tracking-wide">
+                            荔枝紅茶茶包 - 禮盒組
+                        </h3>
+                        <p id="hero-feature-desc" class="text-zinc-300 text-sm leading-relaxed line-clamp-2">
+                            採用自然永續農法栽培，並以可降解環保紙材外盒包裝。將台灣獨有的炭焙荔枝果香融入原鄉高山紅茶中。
+                        </p>
+                        
+                        <!-- 輪播分頁切換 -->
+                        <div class="flex items-center justify-between pt-4 border-t border-zinc-800/80">
+                            <span class="text-xs text-zinc-500">
+                                <span data-i18n="project-code">專案代號</span> <span id="hero-feature-code" class="text-zinc-300 font-mono">LIMA-001</span>
+                            </span>
+                            <div class="flex space-x-2">
+                                <button onclick="switchHeroFeature(0)" class="hero-dot w-2.5 h-2.5 rounded-full bg-brand-green transition-all" aria-label="Slide 1"></button>
+                                <button onclick="switchHeroFeature(1)" class="hero-dot w-2.5 h-2.5 rounded-full bg-zinc-600 hover:bg-zinc-500 transition-all" aria-label="Slide 2"></button>
+                                <button onclick="switchHeroFeature(2)" class="hero-dot w-2.5 h-2.5 rounded-full bg-zinc-600 hover:bg-zinc-500 transition-all" aria-label="Slide 3"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 數據實績 Stats Bar -->
+            <div class="bg-zinc-950/60 border-y border-zinc-900 py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div class="space-y-2">
+                            <div class="text-5xl font-black text-brand-green tracking-tight">150+</div>
+                            <div class="text-xs font-bold text-zinc-500 tracking-wider uppercase" data-i18n="stat-1-lbl">合作原民部落及永續品牌</div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="text-5xl font-black text-brand-green tracking-tight">100%</div>
+                            <div class="text-xs font-bold text-zinc-500 tracking-wider uppercase" data-i18n="stat-2-lbl">嚴格永續資材與公平定價</div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="text-5xl font-black text-brand-green tracking-tight">2.5 t</div>
+                            <div class="text-xs font-bold text-zinc-500 tracking-wider uppercase" data-i18n="stat-3-lbl">年度預計綠色物流減碳效益</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 本季亮點選品精選推薦 -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32 space-y-16">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="text-sm font-bold uppercase tracking-widest text-brand-green" data-i18n="featured-tag">FEATURED SELECTION</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white serif-font" data-i18n="featured-title">本季精選永續亮點</h2>
+                    <p class="text-zinc-400 text-sm" data-i18n="featured-subtitle">融合古老原鄉敲打與林下栽植技術，在現代商務美學中，綻放真實的生態尊嚴。</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- 推薦選品 1：獨樹依織 -->
+                    <div class="group cursor-pointer bg-brand-card rounded-2xl overflow-hidden border border-zinc-800 flex flex-col justify-between" onclick="navigateTo('product-1')">
+                        <div>
+                            <div class="aspect-[4/3] overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=600" alt="獨樹依織" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105">
+                                <span class="absolute top-4 left-4 bg-zinc-900/95 text-brand-green text-[10px] font-bold px-2.5 py-1 rounded-full border border-zinc-800" data-i18n="tag-featured">首推工藝</span>
+                            </div>
+                            <div class="p-6 space-y-2">
+                                <p class="text-[11px] font-semibold text-brand-green tracking-wider uppercase" data-i18n="prod-1-cat">亮點工藝 / 環境友善</p>
+                                <h3 class="text-xl font-bold text-white group-hover:text-brand-green transition-colors serif-font">有機苧麻多功能毯</h3>
+                                <p class="text-zinc-400 text-xs leading-relaxed line-clamp-2" data-i18n="prod-1-desc-short">以天然苧麻纖維手織，質地透氣柔滑，結合草木植染與環境共生精神。</p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0 flex justify-between items-center text-xs">
+                            <span class="text-brand-green font-mono font-bold">NT$ 2,800</span>
+                            <span class="text-zinc-500 hover:text-white flex items-center space-x-1">
+                                <span data-i18n="btn-view-detail">探索詳情</span>
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 推薦選品 2：荔枝紅茶禮盒 -->
+                    <div class="group cursor-pointer bg-brand-card rounded-2xl overflow-hidden border border-zinc-800 flex flex-col justify-between" onclick="navigateTo('product-2')">
+                        <div>
+                            <div class="aspect-[4/3] overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=600" alt="荔枝紅茶" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105">
+                            </div>
+                            <div class="p-6 space-y-2">
+                                <p class="text-[11px] font-semibold text-brand-green tracking-wider uppercase" data-i18n="prod-2-cat">生態有機 / 資源循環</p>
+                                <h3 class="text-xl font-bold text-white group-hover:text-brand-green transition-colors serif-font">冷壓初榨橄欖油</h3>
+                                <p class="text-zinc-400 text-xs leading-relaxed line-clamp-2" data-i18n="prod-2-desc-short">嚴選地中海小農冷壓初榨技術，採用零碳足跡永續灌溉與友善農法栽種。</p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0 flex justify-between items-center text-xs">
+                            <span class="text-brand-green font-mono font-bold">NT$ 680</span>
+                            <span class="text-zinc-500 hover:text-white flex items-center space-x-1">
+                                <span data-i18n="btn-view-detail">探索詳情</span>
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 推薦選品 3：來吉貓頭鷹 -->
+                    <div class="group cursor-pointer bg-brand-card rounded-2xl overflow-hidden border border-zinc-800 flex flex-col justify-between" onclick="navigateTo('product-3')">
+                        <div>
+                            <div class="aspect-[4/3] overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=600" alt="貓頭鷹" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105">
+                            </div>
+                            <div class="p-6 space-y-2">
+                                <p class="text-[11px] font-semibold text-brand-green tracking-wider uppercase" data-i18n="prod-3-cat">原鄉社會 / 純手工藝</p>
+                                <h3 class="text-xl font-bold text-white group-hover:text-brand-green transition-colors serif-font">零廢棄潔顏皂磚</h3>
+                                <p class="text-zinc-400 text-xs leading-relaxed line-clamp-2" data-i18n="prod-3-desc-short">採用台灣純天然草本配方，無人工化學添加，包裝百分之百採無塑紙漿。</p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0 flex justify-between items-center text-xs">
+                            <span class="text-brand-green font-mono font-bold">NT$ 380</span>
+                            <span class="text-zinc-500 hover:text-white flex items-center space-x-1">
+                                <span data-i18n="btn-view-detail">探索詳情</span>
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 四大價值標準 (What We Do) -->
+            <div class="bg-zinc-950/40 border-y border-zinc-900 py-20 sm:py-32">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+                    <div class="text-center max-w-3xl mx-auto space-y-4">
+                        <span class="text-sm font-bold uppercase tracking-widest text-brand-green" data-i18n="values-eyebrow">SELECTION STANDARDS</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white serif-font" data-i18n="values-title-main">滿足商業美感的同時，實踐文化的尊敬與賡續</h2>
+                        <p class="text-zinc-400 text-sm" data-i18n="values-desc-main">我們為選品設立了極嚴格的永續檢核標準，涵蓋以下四大核心精神：</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                        <!-- 1. 天然材質 -->
+                        <div class="bg-brand-card p-8 rounded-2xl border border-zinc-800 text-center space-y-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-green/10 flex items-center justify-center text-brand-green mx-auto text-xl">🌿</div>
+                            <h3 class="text-lg font-bold text-white serif-font" data-i18n="v1-title">天然材質</h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed" data-i18n="v1-desc">優先使用有機、可再生或植物性天然資材，排除化學重金屬殘留。</p>
+                        </div>
+                        <!-- 2. 循環設計 -->
+                        <div class="bg-brand-card p-8 rounded-2xl border border-zinc-800 text-center space-y-4">
+                            <div class="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 mx-auto text-xl">♻️</div>
+                            <h3 class="text-lg font-bold text-white serif-font" data-i18n="v2-title">循環設計</h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed" data-i18n="v2-desc">從研發到包裝均落實減塑、輕量化與可生物分解，推崇循環經濟。</p>
+                        </div>
+                        <!-- 3. 公平貿易 -->
+                        <div class="bg-brand-card p-8 rounded-2xl border border-zinc-800 text-center space-y-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 mx-auto text-xl">🤝</div>
+                            <h3 class="text-lg font-bold text-white serif-font" data-i18n="v3-title">公平貿易</h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed" data-i18n="v3-desc">落實合理定價補貼，利潤直接留存在地部落工坊，支持穩定生活環境。</p>
+                        </div>
+                        <!-- 4. 在地優先 -->
+                        <div class="bg-brand-card p-8 rounded-2xl border border-zinc-800 text-center space-y-4">
+                            <div class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-400 mx-auto text-xl">📍</div>
+                            <h3 class="text-lg font-bold text-white serif-font" data-i18n="v4-title">在地優先</h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed" data-i18n="v4-desc">60% 以上選品短鏈製造，降低物流所衍生的碳足跡，深耕在地生命力。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 外嵌式官方社群牆 (Social Feed Hub) -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-8">
+                <div class="text-center max-w-xl mx-auto space-y-2">
+                    <span class="text-xs font-bold text-brand-green tracking-widest uppercase">Social Pulse</span>
+                    <h3 class="text-2xl font-black text-white serif-font" data-i18n="social-hub-title">跨越山海的社群對話</h3>
+                    <p class="text-zinc-400 text-xs" data-i18n="social-hub-subtitle">追蹤 LiMA 官方粉絲專頁與 Instagram，即時掌握最新原鄉低碳商品動態與部落工藝紀實。</p>
+                </div>
+
+                <div class="flex justify-center space-x-3">
+                    <button onclick="switchSocialTab('instagram')" id="social-tab-instagram" class="flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-brand-green text-zinc-950 shadow-lg shadow-brand-green/15">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                        <span>Instagram</span>
+                    </button>
+                    <button onclick="switchSocialTab('facebook')" id="social-tab-facebook" class="flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800">
+                        <i data-lucide="facebook" class="w-4 h-4"></i>
+                        <span>Facebook</span>
+                    </button>
+                </div>
+
+                <!-- Instagram Grid -->
+                <div id="social-content-instagram" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <a href="https://www.instagram.com/ciplimatw" target="_blank" class="group relative aspect-square bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden block">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=400" alt="IG Post 1" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4 text-xs text-white">
+                            <p class="font-bold mb-1">@ciplimatw</p>
+                            <p class="text-zinc-300 line-clamp-2">以天然苧麻手織製成，無化學重金屬添加，感受指尖滑過的大地本真質感...</p>
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/ciplimatw" target="_blank" class="group relative aspect-square bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden block">
+                        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=400" alt="IG Post 2" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4 text-xs text-white">
+                            <p class="font-bold mb-1">@ciplimatw</p>
+                            <p class="text-zinc-300 line-clamp-2">炭焙荔枝殼與高山紅茶調和的蜜香。LiMA 支持在地小農無毒永續農耕，包裝採用FSC再生紙材。</p>
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/ciplimatw" target="_blank" class="group relative aspect-square bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden block">
+                        <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=400" alt="IG Post 3" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4 text-xs text-white">
+                            <p class="font-bold mb-1">@ciplimatw</p>
+                            <p class="text-zinc-300 line-clamp-2">鄒族神鳥貓頭鷹純木手工雕刻，來自阿里山麓的林下廢棄木頭永續重生。</p>
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/ciplimatw" target="_blank" class="group relative aspect-square bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden block">
+                        <img src="https://images.unsplash.com/photo-1590005354167-6da97870c913?auto=format&fit=crop&q=80&w=400" alt="IG Post 4" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4 text-xs text-white">
+                            <p class="font-bold mb-1">@ciplimatw</p>
+                            <p class="text-zinc-300 line-clamp-2">苧麻纖維手織餐墊，天然植染工藝，每一條都是一個阿美族故事的具象呈現。</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Facebook Feed (仿真外嵌動態) -->
+                <div id="social-content-facebook" class="hidden max-w-2xl mx-auto bg-brand-card border border-zinc-800 p-6 rounded-2xl space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-green/20 flex items-center justify-center font-bold text-brand-green text-sm">ay</div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white flex items-center">
+                                    <span>LiMA 原鄉永續選品</span>
+                                    <span class="ml-2 bg-zinc-800 text-brand-green px-2 py-0.5 rounded text-[10px]" data-i18n="fb-badge">官方粉專</span>
+                                </h4>
+                                <p class="text-zinc-500 text-[10px]">2026年5月28日 · 臺灣</p>
+                            </div>
+                        </div>
+                        <a href="https://www.facebook.com/ciplimatw" target="_blank" class="text-zinc-500 hover:text-white"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+                    </div>
+                    <p class="text-zinc-300 text-xs leading-relaxed" data-i18n="fb-feed-text">
+                        從 2017 年的「ayoi」原民精品通路開始，我們攜手走過臺北、臺東與金門的虛實商務軌跡。今日，全新的「LiMA」品牌以南島語系的攜手共好為名，全面升級為 B2B 經貿貿易賦能平台。不論是天然構樹皮衣的文化轉譯，還是高山炭焙茶飲的綠色採購，LiMA 為全球企業夥伴建構最具溫度的 ESG 減碳採購渠道！
+                    </p>
+                    <div class="aspect-video bg-zinc-950 rounded-xl overflow-hidden border border-zinc-900">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=800" alt="LiMA部落影像" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!--================ [2] 關於我們 ABOUT (正確品牌由來與歷程) ================-->
+        <section id="page-about" class="page-container hidden py-16">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+                <!-- 標題 -->
+                <div class="text-center space-y-4">
+                    <span class="text-sm font-bold uppercase tracking-widest text-brand-green">ayoi to LiMA</span>
+                    <h1 class="text-4xl sm:text-5xl font-black text-white serif-font" data-i18n="about-title">文化轉譯 · 產業規模化</h1>
+                    <p class="text-zinc-400 text-lg max-w-2xl mx-auto" data-i18n="about-subtitle">
+                        從 2017 創立全國性原民通路品牌，到如今轉型為多元貿易與 B2B 經貿整合平台，LiMA 見證了臺灣原民智慧航向國際新格局的演進史。
+                    </p>
+                </div>
+
+                <!-- 滿版情境圖 -->
+                <div class="aspect-[21/9] rounded-3xl overflow-hidden border border-zinc-850">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=1200" alt="台灣山林與原鄉永續" class="w-full h-full object-cover">
+                </div>
+
+                <!-- 品牌起源故事 (兩欄) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-zinc-300 leading-relaxed text-sm">
+                    <div class="space-y-6">
+                        <h3 class="text-xl font-bold text-white serif-font" data-i18n="about-origin-title">「ayoi」的初心：數位與實體的建構</h3>
+                        <p data-i18n="about-origin-p1">
+                            回顧臺灣原住民族商品通路的發展軌跡，是一段從「文化轉譯」邁向「產業規模化」的演進史。原民會於 2017 年推出「ayoi」品牌，以雅美語（達悟語）的「歡迎/謝謝」為文化語彙。本公司榮幸於此時期承接原民會任務，從零開始建構原民品牌的實體與數位基礎。
+                        </p>
+                        <p data-i18n="about-origin-p2">
+                            自品牌創始之初便深耕其中，見證並參與了每一個關鍵節點。團隊不僅成功布建了包含臺東、臺北、金門等地的實體通路據點，更創立了首個全國性的原民精品電商平台。即便在疫情肆虐的嚴峻時期，本團隊仍秉持堅毅的專業韌性與使命感，成功推動以「ayoi」為核心的文化識別深入主流市場，將原民工藝的精湛品質與文化原真性，轉化為大眾公認的卓越價值。
+                        </p>
+                    </div>
+                    <div class="space-y-6 bg-brand-card p-8 rounded-2xl border border-zinc-800">
+                        <h3 class="text-xl font-bold text-white serif-font" data-i18n="about-lima-title">「LiMA」的展望：B2B 經貿整合平台</h3>
+                        <p data-i18n="about-lima-p1">
+                            隨著市場需求逐步擴張，「LiMA」品牌應運而生，象徵著南島語系中的「五（LIMA）」，代表著資源匯集與攜手共好的核心精神。
+                        </p>
+                        <p data-i18n="about-lima-p2">
+                            LiMA 的出現，旨在重新整合部落工坊與在地產品，藉由數位平台與實體通路並進的策略，建構出多角化經營的中心平台模式。面對全球供應鏈重組的局勢，本階段將不再侷限於傳統零售，而是致力將 LiMA 提升為具備專業經貿實力的國際通路整合者，轉型為 B2B 貿易賦能平台，藉此厚植品牌在變動市場中的營運韌性。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 歷史發展軌跡時間軸 -->
+                <div class="space-y-8">
+                    <h3 class="text-2xl font-bold text-white text-center serif-font" data-i18n="timeline-title">LiMA 發展軌跡</h3>
+                    <div class="relative border-l border-zinc-800 ml-4 md:ml-32 space-y-12">
+                        <!-- 2017 -->
+                        <div class="relative pl-8">
+                            <span class="absolute -left-2.5 top-1.5 w-5 h-5 rounded-full bg-brand-green border-4 border-zinc-950"></span>
+                            <div class="space-y-1">
+                                <span class="text-xs font-mono font-bold text-brand-green">2017</span>
+                                <h4 class="text-lg font-bold text-white" data-i18n="t1-title">ayoi 品牌誕生</h4>
+                                <p class="text-zinc-400 text-xs" data-i18n="t1-desc">承接原民會重要任務，建置數位精品電商與臺北、臺東、金門實體通路，開啟文化轉譯篇章。</p>
+                            </div>
+                        </div>
+                        <!-- 2020-2022 -->
+                        <div class="relative pl-8">
+                            <span class="absolute -left-2.5 top-1.5 w-5 h-5 rounded-full bg-brand-green border-4 border-zinc-950"></span>
+                            <div class="space-y-1">
+                                <span class="text-xs font-mono font-bold text-brand-green">2020 - 2022</span>
+                                <h4 class="text-lg font-bold text-white" data-i18n="t2-title">堅毅前行與數位扎根</h4>
+                                <p class="text-zinc-400 text-xs" data-i18n="t2-desc">於全球疫情期間推展全國虛實整合商務，使原民商品深度與主流 ESG 商務綠色採購接軌。</p>
+                            </div>
+                        </div>
+                        <!-- 2023 -->
+                        <div class="relative pl-8">
+                            <span class="absolute -left-2.5 top-1.5 w-5 h-5 rounded-full bg-brand-green border-4 border-zinc-950"></span>
+                            <div class="space-y-1">
+                                <span class="text-xs font-mono font-bold text-brand-green">2023</span>
+                                <h4 class="text-lg font-bold text-white" data-i18n="t3-title">「LiMA」新局誕生</h4>
+                                <p class="text-zinc-400 text-xs" data-i18n="t3-desc">南島語「五」指攜手共好，建立多角化中心平台，聚合全台百家部落工坊產品線。</p>
+                            </div>
+                        </div>
+                        <!-- 2024-2026 -->
+                        <div class="relative pl-8">
+                            <span class="absolute -left-2.5 top-1.5 w-5 h-5 rounded-full bg-brand-green border-4 border-zinc-950"></span>
+                            <div class="space-y-1">
+                                <span class="text-xs font-mono font-bold text-brand-green">2024 - 2026</span>
+                                <h4 class="text-lg font-bold text-white" data-i18n="t4-title">B2B 貿易賦能與國際對接</h4>
+                                <p class="text-zinc-400 text-xs" data-i18n="t4-desc">成功轉型為國際通路整合者。引進 Scope 3 減碳報告，為跨國供應鏈提供大宗與企業客製綠色經貿服務。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--================ [3] 選品目錄 CATALOG ================-->
+        <section id="page-catalog" class="page-container hidden py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <div class="text-center sm:text-left space-y-4">
+                    <span class="text-sm font-bold uppercase tracking-widest text-brand-green">The Catalog</span>
+                    <h1 class="text-4xl font-extrabold text-white serif-font" data-i18n="catalog-page-title">LiMA 永續選品目錄</h1>
+                    <p class="text-zinc-400 text-sm max-w-xl" data-i18n="catalog-page-subtitle">
+                        每一款選品均通過高標準 ESG 認證。您可透過下方分類快速篩選，量身訂製最適當的綠色商業提案。
+                    </p>
+                </div>
+
+                <!-- 類別篩選器與排序 -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-zinc-900 pb-6">
+                    <div class="flex flex-wrap gap-2" id="catalog-filters">
+                        <button onclick="filterCatalog('all', this)" class="catalog-filter-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-brand-green text-zinc-950">全部選品</button>
+                        <button onclick="filterCatalog('生活用品', this)" class="catalog-filter-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800">生活用品</button>
+                        <button onclick="filterCatalog('食品飲品', this)" class="catalog-filter-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800">食品飲品</button>
+                        <button onclick="filterCatalog('個人護理', this)" class="catalog-filter-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800">個人護理</button>
+                        <button onclick="filterCatalog('時尚配件', this)" class="catalog-filter-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800">時尚配件</button>
+                        <button onclick="filterCatalog('文具用品', this)" class="catalog-filter-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800">文具用品</button>
+                    </div>
+                    <div>
+                        <select onchange="sortCatalog(this.value)" class="bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs px-4 py-2 rounded-lg focus:outline-none focus:border-brand-green">
+                            <option value="default">預設排序</option>
+                            <option value="low-high">價格由低到高</option>
+                            <option value="high-low">價格由高到低</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 商品型錄網格 (由 JS 依語系與篩選動態渲染) -->
+                <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </section>
+
+        <!--================ [4] 產品詳細介紹頁 PRODUCT DETAIL ================-->
+        <section id="page-product" class="page-container hidden py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <!-- 返回選品型錄 -->
+                <button onclick="navigateTo('catalog')" class="text-zinc-400 hover:text-brand-green transition-colors flex items-center space-x-2 text-sm font-bold">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span data-i18n="detail-back-btn">返回選品目錄</span>
+                </button>
+
+                <!-- 產品核心佈局 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12" id="product-detail-layout">
+                    <!-- 左側：圖片庫 -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="aspect-[4/3] rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-950">
+                            <img id="detail-main-img" src="" alt="Main Image" class="w-full h-full object-cover">
+                        </div>
+                        <div class="grid grid-cols-4 gap-4" id="detail-thumbs">
+                            <!-- 由 JS 動態生成 -->
+                        </div>
+                    </div>
+
+                    <!-- 右側：產品購買及規格資訊 -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="space-y-2">
+                            <span id="detail-category" class="text-xs font-bold text-brand-green tracking-widest uppercase"></span>
+                            <h1 id="detail-title" class="text-3xl sm:text-4xl font-black text-white serif-font leading-tight"></h1>
+                        </div>
+
+                        <!-- 永續標章 -->
+                        <div class="flex flex-wrap gap-2" id="detail-tags">
+                            <!-- Tags go here -->
+                        </div>
+
+                        <!-- 評價星等 -->
+                        <div class="flex items-center space-x-2 text-sm text-zinc-400">
+                            <div class="text-brand-green flex space-x-0.5">
+                                <i data-lucide="star" class="w-4 h-4 fill-brand-green"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-brand-green"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-brand-green"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-brand-green"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-brand-green"></i>
+                            </div>
+                            <span id="detail-rating-text"></span>
+                        </div>
+
+                        <!-- 價格與免運 -->
+                        <div class="space-y-1">
+                            <div id="detail-price" class="text-3xl font-black text-white font-mono"></div>
+                            <p class="text-xs text-zinc-500" data-i18n="detail-shipping-note">含稅 · 全台滿NT$1,500免運 (2-4工作天快速出貨)</p>
+                        </div>
+
+                        <!-- 產品描述 -->
+                        <p id="detail-desc" class="text-zinc-300 text-sm leading-relaxed"></p>
+
+                        <!-- 規格快速預訂區 -->
+                        <div class="p-6 bg-brand-card border border-zinc-800 rounded-2xl space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-zinc-400 font-bold" data-i18n="qty-label">預訂數量</span>
+                                <div class="flex items-center border border-zinc-800 bg-zinc-950 rounded-lg">
+                                    <button onclick="changeQty(-1)" class="px-3 py-1.5 text-zinc-400 hover:text-white font-mono">-</button>
+                                    <span id="qty-val" class="px-4 text-sm font-bold text-white font-mono">1</span>
+                                    <button onclick="changeQty(1)" class="px-3 py-1.5 text-zinc-400 hover:text-white font-mono">+</button>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <button onclick="openConsultingModal()" class="flex-1 bg-brand-green hover:bg-brand-green-hover text-zinc-950 font-extrabold py-3.5 rounded-xl transition-all text-center text-sm" data-i18n="btn-add-inquiry">
+                                    加入企業詢問清單
+                                </button>
+                                <button onclick="toggleWishlist(this)" class="px-4 border border-zinc-800 hover:border-brand-green text-zinc-400 hover:text-white rounded-xl transition-all">
+                                    <i data-lucide="heart" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 產品詳細規格與認證 (Tabs 區塊) -->
+                <div class="border-t border-zinc-900 pt-12 space-y-8">
+                    <div class="flex border-b border-zinc-800 text-sm overflow-x-auto no-scrollbar">
+                        <button onclick="switchProductTab('spec')" id="tab-btn-spec" class="px-6 py-3 border-b-2 border-brand-green text-white font-bold transition-all" data-i18n="tab-spec">詳細規格</button>
+                        <button onclick="switchProductTab('cert')" id="tab-btn-cert" class="px-6 py-3 border-b-2 border-transparent text-zinc-400 hover:text-white transition-all" data-i18n="tab-cert">永續認證</button>
+                        <button onclick="switchProductTab('reviews')" id="tab-btn-reviews" class="px-6 py-3 border-b-2 border-transparent text-zinc-400 hover:text-white transition-all" data-i18n="tab-reviews">顧客評價</button>
+                    </div>
+
+                    <!-- 1. 規格 Tab -->
+                    <div id="product-tab-spec" class="product-tab-content space-y-4">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <tbody>
+                                <tr class="border-b border-zinc-900">
+                                    <td class="py-4 text-zinc-500 font-bold" data-i18n="spec-cat">分類</td>
+                                    <td class="py-4 text-zinc-200" id="spec-val-category"></td>
+                                </tr>
+                                <tr class="border-b border-zinc-900">
+                                    <td class="py-4 text-zinc-500 font-bold" data-i18n="spec-origin">產地</td>
+                                    <td class="py-4 text-zinc-200" id="spec-val-origin"></td>
+                                </tr>
+                                <tr class="border-b border-zinc-900">
+                                    <td class="py-4 text-zinc-500 font-bold" data-i18n="spec-material">材質</td>
+                                    <td class="py-4 text-zinc-200" id="spec-val-material"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 text-zinc-500 font-bold" data-i18n="spec-pack">包裝方式</td>
+                                    <td class="py-4 text-zinc-200" id="spec-val-pack"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 2. 認證 Tab -->
+                    <div id="product-tab-cert" class="product-tab-content hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-brand-card p-6 rounded-2xl border border-zinc-800 space-y-2">
+                            <span class="text-2xl">🌿</span>
+                            <h4 class="text-white font-bold" data-i18n="cert-gots">GOTS 有機紡織標準</h4>
+                            <p class="text-zinc-400 text-xs" data-i18n="cert-gots-desc">核查材料全溯源，確認製造過程中無任何化學或有害添加物。</p>
+                        </div>
+                        <div class="bg-brand-card p-6 rounded-2xl border border-zinc-800 space-y-2">
+                            <span class="text-2xl">🤝</span>
+                            <h4 class="text-white font-bold" data-i18n="cert-ft">公平貿易規範</h4>
+                            <p class="text-zinc-400 text-xs" data-i18n="cert-ft-desc">承諾保障在地原民創作者穩定工作權益，落實合理定價機制。</p>
+                        </div>
+                        <div class="bg-brand-card p-6 rounded-2xl border border-zinc-800 space-y-2">
+                            <span class="text-2xl">♻️</span>
+                            <h4 class="text-white font-bold" data-i18n="cert-biodeg">100% 生物可分解</h4>
+                            <p class="text-zinc-400 text-xs" data-i18n="cert-biodeg-desc">使用純棉線、無塑標籤，產品使用週期結束後，可完全回歸大地。</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. 評價 Tab -->
+                    <div id="product-tab-reviews" class="product-tab-content hidden space-y-6">
+                        <div class="bg-brand-card p-6 rounded-2xl border border-zinc-800 flex items-center gap-6">
+                            <div class="text-center space-y-1">
+                                <div class="text-4xl font-black text-white">4.9</div>
+                                <div class="text-brand-green flex justify-center"><i data-lucide="star" class="w-4 h-4 fill-brand-green"></i><i data-lucide="star" class="w-4 h-4 fill-brand-green"></i><i data-lucide="star" class="w-4 h-4 fill-brand-green"></i><i data-lucide="star" class="w-4 h-4 fill-brand-green"></i><i data-lucide="star" class="w-4 h-4 fill-brand-green"></i></div>
+                                <div class="text-[10px] text-zinc-500" data-i18n="total-review-lbl">共 48 則評估</div>
+                            </div>
+                        </div>
+                        <div class="space-y-4" id="detail-reviews-list">
+                            <!-- Reviews List -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--================ [5] 經貿服務 SERVICES ================-->
+        <section id="page-services" class="page-container hidden py-16">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+                <!-- 標題 -->
+                <div class="text-center space-y-4">
+                    <span class="text-sm font-bold uppercase tracking-widest text-brand-green" data-i18n="services-eyebrow">B2B Trade Platform</span>
+                    <h1 class="text-4xl font-extrabold text-white serif-font" data-i18n="services-title">B2B 貿易與國際經貿賦能</h1>
+                    <p class="text-zinc-400 text-base max-w-xl mx-auto" data-i18n="services-subtitle">
+                        不只提供優質選品，我們更是您最堅固的 ESG 國際供應鏈經貿戰略夥伴。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6">
+                    <div class="bg-brand-card p-8 rounded-3xl border border-zinc-800 space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-green/10 flex items-center justify-center text-brand-green">
+                            <i data-lucide="globe" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white serif-font" data-i18n="s1-title">國際通路經貿整合</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed" data-i18n="s1-desc">
+                            扮演跨國通路整合角色，將原民傳統工藝、友善茶葉等精品整合輸出，打破地域限制，接軌全球中高端主流消費市場。
+                        </p>
+                    </div>
+
+                    <div class="bg-brand-card p-8 rounded-3xl border border-zinc-800 space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-green/10 flex items-center justify-center text-brand-green">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white serif-font" data-i18n="s2-title">B2B 多角化經營模式</h3>
+                        <p class="text-zinc-400 text-xs leading-relaxed" data-i18n="s2-desc">
+                            依據跨國企業大宗採購規範（FSC/GOTS/公平貿易標準等），打造穩定的材料回溯體系，全方位排除採購供應鏈風險。
+                        </p>
+                    </div>
+
+                    <div class="bg-brand-card p-8 rounded-3xl border border-zinc-800 space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-green/10 flex items-center justify-center text-brand-green">
+                            <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white serif-font" data-i18n="s3-title">Scope 3 減碳報告履歷</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed" data-i18n="s3-desc">
+                            LiMA 經貿方案隨附透明的永續追溯履歷與範疇三（Scope 3）綠色減碳量化評估，直接對應企業年度永續經營報告書。
+                        </p>
+                    </div>
+
+                    <div class="bg-brand-card p-8 rounded-3xl border border-zinc-800 space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-green/10 flex items-center justify-center text-brand-green">
+                            <i data-lucide="handshake" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white serif-font" data-i18n="s4-title">多方資源匯集共榮</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed" data-i18n="s4-desc">
+                            建立中心平台運營模式。結合政府指導與部落產製端，建立短鏈綠色物流與合理的合理溢價補貼，共創極佳社會正面效益。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--================ [6] 聯絡我們 CONTACT ================-->
+        <section id="page-contact" class="page-container hidden py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    <!-- 左欄：資訊與方式 -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div class="space-y-4">
+                            <span class="text-sm font-bold uppercase tracking-widest text-brand-green">Contact Us</span>
+                            <h1 class="text-4xl sm:text-5xl font-black text-white serif-font leading-tight" data-i18n="contact-title">與我們一同<br>開啟永續對話</h1>
+                            <p class="text-zinc-400 text-sm leading-relaxed" data-i18n="contact-desc">無論您是企業綠色採購人員，或是想洽談品牌合作的原鄉工坊創作者，我們都將提供最即時、專業的支援服務。</p>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 rounded-full bg-brand-green/10 flex items-center justify-center text-brand-green text-lg">✉️</div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white" data-i18n="contact-email-lbl">企業洽談信箱</h4>
+                                    <p class="text-zinc-300 text-xs">hello@lima-sustainability.com</p>
+                                    <p class="text-zinc-500 text-[10px]" data-i18n="contact-email-time">24 小時內極速回信</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 rounded-full bg-brand-green/10 flex items-center justify-center text-brand-green text-lg">💬</div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white" data-i18n="contact-line-lbl">LINE 官方帳號</h4>
+                                    <p class="text-zinc-300 text-xs">@lima.tw</p>
+                                    <p class="text-zinc-500 text-[10px]" data-i18n="contact-line-time">工作日 10:00 - 18:00 即時客服</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右欄：諮詢表單卡片 -->
+                    <div class="lg:col-span-7 bg-brand-card border border-zinc-800 rounded-3xl p-6 sm:p-10 space-y-6">
+                        <div id="contact-form-wrapper">
+                            <h3 class="text-2xl font-bold text-white serif-font" data-i18n="cform-title">傳送諮詢意向</h3>
+                            <p class="text-zinc-400 text-xs mb-6" data-i18n="cform-subtitle">填寫以下欄位，我們將在 1 個工作天內，由專屬顧問為您遞交專案提案。</p>
+
+                            <form id="contact-page-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-zinc-400 mb-2" data-i18n="cform-name">姓名 *</label>
+                                        <input type="text" required placeholder="你的名字" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-zinc-400 mb-2" data-i18n="cform-email">信箱 *</label>
+                                        <input type="email" required placeholder="your@email.com" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green transition-colors">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-400 mb-2" data-i18n="cform-interest">需求選品項目</label>
+                                    <select class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-brand-green transition-colors">
+                                        <option value="1" data-i18n="cform-opt-1">有機苧麻多功能毯</option>
+                                        <option value="2" data-i18n="cform-opt-2">冷壓初榨橄欖油</option>
+                                        <option value="3" data-i18n="cform-opt-3">零廢棄潔顏皂磚</option>
+                                        <option value="other" data-i18n="cform-opt-other">其他永續專案規劃</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-400 mb-2" data-i18n="cform-message">需求內容說明 *</label>
+                                    <textarea required rows="4" placeholder="請填寫您的預估採購數量、活動期程、或任何客製化印刷包裝需求..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green transition-colors"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full bg-brand-green hover:bg-brand-green-hover text-zinc-950 font-extrabold py-4 rounded-xl transition-all shadow-lg shadow-brand-green/10">
+                                    <span data-i18n="btn-submit-contact">確認傳送諮詢</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- 成功訊息 -->
+                        <div id="contact-success-msg" class="hidden text-center py-12 space-y-4">
+                            <div class="w-16 h-16 bg-brand-green/10 text-brand-green rounded-full flex items-center justify-center mx-auto text-3xl">🌿</div>
+                            <h3 class="text-2xl font-bold text-white serif-font" data-i18n="csuccess-title">我們已收到您的提案諮詢！</h3>
+                            <p class="text-zinc-400 text-sm max-w-xs mx-auto" data-i18n="csuccess-desc">專屬永續採購顧問正審查您的需求。我們將在 1 個工作天內回傳最佳商業提案。感謝您的支持！</p>
+                            <button onclick="resetContactForm()" class="bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-white font-bold px-6 py-2.5 rounded-xl transition-all text-xs" data-i18n="btn-back-home">返回首頁</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 常見問題 -->
+                <div class="space-y-8">
+                    <h3 class="text-2xl font-bold text-white text-center serif-font" data-i18n="faq-title">常見問答 FAQ</h3>
+                    <div class="max-w-3xl mx-auto space-y-4">
+                        <!-- Q1 -->
+                        <div class="bg-brand-card border border-zinc-800 rounded-2xl p-6 space-y-3 cursor-pointer" onclick="toggleFaq(this)">
+                            <div class="flex justify-between items-center text-white font-bold">
+                                <h4 data-i18n="q1-title">LiMA 目前支援哪些採購形式？</h4>
+                                <i data-lucide="plus" class="w-5 h-5 text-brand-green transition-all"></i>
+                            </div>
+                            <p class="text-zinc-400 text-xs leading-relaxed hidden" data-i18n="q1-desc">
+                                我們支援個人日常選購及大宗企業採購（可提供客製包裝、專屬溯源減碳報告以及品牌聯名壓字等客製服務）。
+                            </p>
+                        </div>
+                        <!-- Q2 -->
+                        <div class="bg-brand-card border border-zinc-800 rounded-2xl p-6 space-y-3 cursor-pointer" onclick="toggleFaq(this)">
+                            <div class="flex justify-between items-center text-white font-bold">
+                                <h4 data-i18n="q2-title">如何得知所採購商品的綠色足跡？</h4>
+                                <i data-lucide="plus" class="w-5 h-5 text-brand-green transition-all"></i>
+                            </div>
+                            <p class="text-zinc-400 text-xs leading-relaxed hidden" data-i18n="q2-desc">
+                                大宗企業專案採購，皆會於出貨時隨附一份透明的「Scope 3 減碳履歷評估報告」，方便各型企業撰寫年度永續經營報告書。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!--================ 頁尾 FOOTER ================-->
+    <footer class="bg-zinc-950 border-t border-zinc-900 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-12">
+            <!-- 品牌宣言 -->
+            <div class="md:col-span-5 space-y-6">
+                <span class="text-2xl font-black tracking-wider text-white">LIMA <span class="text-brand-green" data-i18n="nav-badge">B2B 貿易賦能</span></span>
+                <p class="text-zinc-400 text-xs leading-relaxed max-w-sm" data-i18n="footer-brand-p">
+                    Bold ideas, beautifully executed. 我們串聯部落智慧與當代企業，提供高水準、可物料溯源、且真正具備溫度的永續經貿整合方案。
+                </p>
+                <button onclick="openConsultingModal()" class="inline-flex items-center space-x-2 bg-zinc-900 border border-zinc-800 text-white font-bold px-5 py-3 rounded-full hover:bg-zinc-800 transition-all text-xs">
+                    <span data-i18n="footer-consult-btn">預約 10 分鐘免費顧問洽談</span>
+                    <i data-lucide="phone-call" class="w-4 h-4 text-brand-green"></i>
+                </button>
+            </div>
+
+            <!-- 網站地圖 -->
+            <div class="md:col-span-3 space-y-4">
+                <h4 class="text-xs font-bold uppercase tracking-widest text-zinc-500">Sitemap</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#home" class="text-zinc-400 hover:text-brand-green transition-colors" data-i18n="nav-home">首頁</a></li>
+                    <li><a href="#about" class="text-zinc-400 hover:text-brand-green transition-colors" data-i18n="nav-about">品牌起源</a></li>
+                    <li><a href="#catalog" class="text-zinc-400 hover:text-brand-green transition-colors" data-i18n="nav-catalog">選品目錄</a></li>
+                    <li><a href="#services" class="text-zinc-400 hover:text-brand-green transition-colors" data-i18n="nav-services">經貿服務</a></li>
+                </ul>
+            </div>
+
+            <!-- 精選服務 -->
+            <div class="md:col-span-4 space-y-4">
+                <h4 class="text-xs font-bold uppercase tracking-widest text-zinc-500">Services</h4>
+                <ul class="space-y-2 text-xs text-zinc-400">
+                    <li data-i18n="footer-serv-1">企業尊榮節慶禮贈客製</li>
+                    <li data-i18n="footer-serv-2">低碳綠色辦公日常茶水</li>
+                    <li data-i18n="footer-serv-3">林下永續 B2B 供應鏈賦能</li>
+                    <li data-i18n="footer-serv-4">大宗採購 ESG 年度報告對應</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 mt-12 border-t border-zinc-900/60 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-zinc-500">
+            <p>&copy; 2026 LiMA <span data-i18n="footer-copyright">永續選品型錄. 版權所有. 臺灣製造與經貿推廣</span></p>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-brand-green" data-i18n="footer-terms">使用條款</a>
+                <a href="#" class="hover:text-brand-green" data-i18n="footer-privacy">隱私政策</a>
+            </div>
+        </div>
+    </footer>
+
+    <!--================ 綠色採購諮詢表單彈窗 (Consulting Modal) ================-->
+    <div id="consulting-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm hidden transition-all">
+        <div class="bg-brand-card border border-zinc-800 w-full max-w-lg rounded-3xl overflow-hidden p-6 sm:p-8 space-y-6 relative shadow-2xl">
+            <!-- 關閉按鈕 -->
+            <button onclick="closeConsultingModal()" class="absolute top-4 right-4 p-2 text-zinc-400 hover:text-white transition-colors" aria-label="關閉彈窗">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <div class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-green">ESG Consulting</span>
+                <h3 class="text-2xl font-bold text-white serif-font" data-i18n="modal-title">預約永續採購顧問諮詢</h3>
+                <p class="text-zinc-400 text-xs leading-relaxed" data-i18n="modal-subtitle">
+                    填寫以下資訊，我們的永續專員將於 24 小時內與您聯繫，提供適合您企業規格的綠色禮贈與永續提案。
+                </p>
+            </div>
+
+            <!-- 表單 -->
+            <form id="consulting-form" onsubmit="handleModalSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 uppercase mb-2" data-i18n="form-company-lbl">企業名稱</label>
+                    <input type="text" required placeholder="例如：LiMA 永續股份有限公司" data-i18n-placeholder="form-company-ph" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green transition-colors">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-400 uppercase mb-2" data-i18n="form-name-lbl">聯絡人姓名</label>
+                        <input type="text" required placeholder="陳小姐 / 林先生" data-i18n-placeholder="form-name-ph" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-400 uppercase mb-2" data-i18n="form-email-lbl">企業信箱</label>
+                        <input type="email" required placeholder="name@company.com" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green transition-colors">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 uppercase mb-2" data-i18n="form-interest-lbl">我有興趣的方案</label>
+                    <select id="consult-interest" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-brand-green transition-colors">
+                        <option value="1" data-i18n="opt-1">精選系列商品（有機手織 / 友善農作等）</option>
+                        <option value="2" data-i18n="opt-2">企業節慶永續採購大宗客製</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-green hover:bg-brand-green-hover text-zinc-950 font-extrabold py-4 rounded-xl transition-all shadow-lg shadow-brand-green/10 mt-2">
+                    <span data-i18n="form-submit-btn">確認送出預約</span>
+                </button>
+            </form>
+
+            <!-- 送出成功訊息 -->
+            <div id="form-success-msg" class="hidden text-center py-8 space-y-4">
+                <div class="w-16 h-16 bg-brand-green/10 text-brand-green rounded-full flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle" class="w-10 h-10"></i>
+                </div>
+                <h4 class="text-xl font-bold text-white serif-font" data-i18n="success-title">預約送出成功！</h4>
+                <p class="text-zinc-400 text-sm max-w-xs mx-auto" data-i18n="success-desc">
+                    專屬的 B2B 經貿採購顧問將在 24 小時內與您聯繫，協助推進您企業的 ESG 藍圖。
+                </p>
+                <button type="button" onclick="closeConsultingModal()" class="bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-white font-bold px-6 py-2 rounded-xl transition-all text-xs" data-i18n="success-close-btn">
+                    關閉視窗
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 語系與核心資料 Logic Script -->
+    <script>
+        // 12 款精美永續選品大資料庫 (動態路由渲染對象)
+        const productsData = [
+            {
+                id: 1,
+                category: '生活用品',
+                categoryEn: 'Life Supplies',
+                name: '有機苧麻多功能毯',
+                nameEn: 'Organic Ramie Multi-use Blanket',
+                price: 2800,
+                desc: '本款多功能毯採用 100% 友善有機苧麻原料手織而成。苧麻纖維質地輕巧，生長週期無需施加人工農藥化學素，具有極佳防黴防潮性，其生產全生命流程對土地極為友善。',
+                descEn: 'Woven with 100% organic ramie. Highly breathable, humidity resistant, and completely biodegradable at its end of life cycle.',
+                origin: '臺灣台東 / Taitung, Taiwan',
+                material: '100% 有機苧麻 / 100% Organic Ramie',
+                pack: '輕便型可降解再生棉胚袋 / Organic Cotton Bag',
+                tags: ['🌿 天然材質', '🤝 公平貿易', '📍 在地製造'],
+                tagsEn: ['🌿 Natural Material', '🤝 Fair Trade', '📍 Locally Made'],
+                images: [
+                    'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=800',
+                    'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=800',
+                    'https://images.unsplash.com/photo-1590005354167-6da97870c913?auto=format&fit=crop&q=80&w=800'
+                ],
+                reviews: [
+                    { user: '陳小如', comment: '摸起來手感細緻溫潤，包裝全採無塑降解紙標籤，細節非常驚艷。', userEn: 'Chen S.', commentEn: 'Incredibly soft texture and premium compostable paper tags.' }
+                ]
+            },
+            {
+                id: 2,
+                category: '食品飲品',
+                categoryEn: 'Food & Beverage',
+                name: '冷壓初榨橄欖油',
+                nameEn: 'Cold-Pressed Virgin Olive Oil',
+                price: 680,
+                desc: '傳承古老地中海冷壓工藝萃取，在維持零碳排放指標下完美封存橄欖多酚與天然抗氧化微量元素。',
+                descEn: 'Sourced from local sustainable micro-farms using cold-pressed methods to secure high levels of natural antioxidants.',
+                origin: '地中海友善莊園 / Mediterranean',
+                material: '100% 有機特級橄欖 / 100% Organic Olives',
+                pack: '可循環深色玻璃瓶 / Dark Glass Bottle',
+                tags: ['🌿 天然有機', '♻️ 循環設計'],
+                tagsEn: ['🌿 Organic Certified', '♻️ Circular Design'],
+                images: [
+                    'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=800'
+                ],
+                reviews: [
+                    { user: '張先生', comment: '品質純淨甘甜，無論拌沙拉或日常烹調都非常合適。', userEn: 'Mr. Chang', commentEn: 'Light, crisp and sweet taste. Ideal for daily gourmet salads.' }
+                ]
+            },
+            {
+                id: 3,
+                category: '個人護理',
+                categoryEn: 'Personal Care',
+                name: '零廢棄潔顏皂磚',
+                nameEn: 'Zero-Waste Facial Soap Bar',
+                price: 380,
+                desc: '杜絕一切化學防腐劑與人造界面活性劑。以天然純植物冷製法慢熟熟成，溫和滋養肌膚。',
+                descEn: 'Formulated with certified organic seed oils and botanical extracts, leaving absolutely no microplastic pollution.',
+                origin: '臺灣屏東 / Pingtung, Taiwan',
+                material: '純植物精油、蜂蠟 / Vegetable Oils, Beeswax',
+                pack: '再生免塑壓花草紙漿盒 / Biodegradable Pulp Box',
+                tags: ['🌿 天然草本', '♻️ 零塑包裝'],
+                tagsEn: ['🌿 Herbal Pure', '♻️ Zero-plastic Pack'],
+                images: [
+                    'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=800'
+                ],
+                reviews: [
+                    { user: '林小姐', comment: '洗後肌膚不緊繃，味道是很自然的木質調草本香。', userEn: 'Ms. Lin', commentEn: 'Lathers beautifully, clean and calming sandalwood aroma.' }
+                ]
+            },
+            {
+                id: 4,
+                category: '時尚配件',
+                categoryEn: 'Fashion Accessories',
+                name: '再生羊毛帆布托特包',
+                nameEn: 'Recycled Wool Canvas Tote Bag',
+                price: 1680,
+                desc: '極具商務質感的極簡大器包款，結合廢棄羊毛二次紡織科技與無印染原胚有機棉帆布。',
+                descEn: 'An eco-chic business tote integrating post-consumer wool fibers with unbleached organic cotton canvases.',
+                origin: '臺灣彰化 / Changhua, Taiwan',
+                material: '再生毛料、有機胚布 / Recycled Wool, Organic Canvas',
+                pack: '紙製環保防塵袋 / Craft Paper Sleeve',
+                tags: ['♻️ 循環材質', '🤝 公平貿易'],
+                tagsEn: ['♻️ Circular Fabric', '🤝 Fair Trade'],
+                images: [
+                    'https://images.unsplash.com/photo-1590005354167-6da97870c913?auto=format&fit=crop&q=80&w=800'
+                ],
+                reviews: []
+            },
+            {
+                id: 5,
+                category: '生活用品',
+                categoryEn: 'Life Supplies',
+                name: '竹製餐具組',
+                nameEn: 'Handcrafted Bamboo Tableware Set',
+                price: 480,
+                desc: '精選台灣南投孟宗竹精削打磨，塗覆食品級天然防水蜂蠟保護層，安全無重金屬有害成分。',
+                descEn: 'Sustainably harvested bamboo, hand-shaved and polished with non-toxic natural beeswax coatings.',
+                origin: '臺灣南投 / Nantou, Taiwan',
+                material: '在地孟宗竹 / Taiwan Organic Bamboo',
+                pack: '麻胚收納布袋 / Hemp Pouch',
+                tags: ['🌿 在地材料', '📍 在地製造'],
+                tagsEn: ['🌿 Sustainable Sourced', '📍 Locally Crafted'],
+                images: [
+                    'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=800'
+                ],
+                reviews: []
+            },
+            {
+                id: 6,
+                category: '食品飲品',
+                categoryEn: 'Food & Beverage',
+                name: '單一莊園精品可可粉',
+                nameEn: 'Single-Estate Premium Cocoa Powder',
+                price: 560,
+                desc: '100% 純天然秘魯單一產區可可研磨。我們確保該莊園不進行雨林砍伐，落實生態多樣性共存。',
+                descEn: 'Raw pure organic cocoa from a sustainable single-farm, ensuring fair-trade wages for forest workers.',
+                origin: '秘魯合作社 / Peru Cooperative',
+                material: '單一莊園可可脂 / Single-Estate Cocoa',
+                pack: '避光再生鋁罐 / Recycled Aluminum Tin',
+                tags: ['🌿 純素無添加', '🤝 公平認證'],
+                tagsEn: ['🌿 Pure Vegan', '🤝 Fair Trade'],
+                images: [
+                    'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=800'
+                ],
+                reviews: []
+            },
+            {
+                id: 7,
+                category: '個人護理',
+                categoryEn: 'Personal Care',
+                name: '草本固態洗髮皂',
+                nameEn: 'Herbal Solid Shampoo Bar',
+                price: 420,
+                desc: '高濃縮植物固態洗髮成分，可大幅節省水資源運送碳排放，等同於三瓶瓶裝洗髮乳，徹底擺脫瓶瓶罐罐。',
+                descEn: 'Waterless concentrated formulation equivalent to 3 liquid shampoo bottles, maximizing carbon reduction.',
+                origin: '臺灣高雄 / Kaohsiung, Taiwan',
+                material: '迷迭香精油、竹炭 / Rosemary Oils, Charcoal',
+                pack: '輕便防潮再生卡紙紙盒 / Recycled Cardboard Box',
+                tags: ['🌿 天然植萃', '♻️ 零塑減碳'],
+                tagsEn: ['🌿 Plant-based Active', '♻️ Low-carbon Base'],
+                images: [
+                    'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=800'
+                ],
+                reviews: []
+            },
+            {
+                id: 8,
+                category: '文具用品',
+                categoryEn: 'Stationery',
+                name: '再生紙精裝筆記本',
+                nameEn: 'Recycled Paper Hardcover Notebook',
+                price: 320,
+                desc: '內頁全面採用 FSC 森林綠色監管再生原料紙張，封面由回收天然落葉與果皮製成的環保卡紙精裝。',
+                descEn: 'Acid-free FSC-certified post-consumer recycled paper, bound with naturally textured fruit-peel covers.',
+                origin: '臺灣台中 / Taichung, Taiwan',
+                material: 'FSC 認證再生紙 / FSC Recycled Paper',
+                pack: '落葉壓纹紙封套 / Fallen leaves outer sleeve',
+                tags: ['♻️ 再生材質', '📍 綠色設計'],
+                tagsEn: ['♻️ Post-consumer Sourced', '📍 Eco-Design'],
+                images: [
+                    'https://images.unsplash.com/photo-1590005354167-6da97870c913?auto=format&fit=crop&q=80&w=800'
+                ],
+                reviews: []
+            },
+            {
+                id: 9,
+                category: '生活用品',
+                categoryEn: 'Life Supplies',
+                name: '蜂蠟保鮮布組',
+                nameEn: 'Organic Beeswax Food Wraps',
+                price: 650,
+                desc: '以有機棉布塗覆天然蜂蠟製成，可重複洗滌使用達兩百次以上，完美替代對人體及土壤有害的一般塑膠保鮮膜。',
+                descEn: 'Natural beeswax layers hand-painted on organic cotton grids. Fully washable, reusable, replacing single-use wraps.',
+                origin: '臺灣台南 / Tainan, Taiwan',
+                material: '有機棉、天然精選蜂蠟 / Beeswax, Organic Cotton',
+                pack: '環保無酸油紙套 / Wax paper wrap',
+                tags: ['🌿 友善地球', '♻️ 可重製循環'],
+                tagsEn: ['🌿 Biodegradable', '♻️ Washable & Reusable'],
+                images: [
+                    'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=800'
+                ],
+                reviews: []
+            },
+            {
+                id: 10,
+                category: '時尚配件',
+                categoryEn: 'Fashion Accessories',
+                name: '有機棉針織圍巾',
+                nameEn: 'Organic Cotton Knit Scarf',
+                price: 1200,
+                desc: '嚴選通過國際 GOTS 標準之有機棉花紡紗，全程在彰化純淨工坊以無毒工藝及草木植物染液編織。',
+                descEn: 'Pure GOTS certified organically harvested cotton loops, dyed gently with locally collected leaves.',
+                origin: '臺灣彰化 / Changhua, Taiwan',
+                material: 'GOTS 認證有機棉 / GOTS Certified Organic Cotton',
+                pack: '再生手織布袋 / Organic Fabric Bag',
+                tags: ['🌿 GOTS認證', '📍 綠色印染'],
+                tagsEn: ['🌿 GOTS Sourced', '📍 Botanical Dye'],
+                images: [
+                    'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=800'
+                ],
+                reviews: []
+            },
+            {
+                id: 11,
+                category: '食品飲品',
+                categoryEn: 'Food & Beverage',
+                name: '有機台灣烏龍茶',
+                nameEn: 'Organic Taiwan Oolong Tea',
+                price: 780,
+                desc: '深耕台灣高山有機友善茶園。不施化學除草劑，完美保育在地土層生態鏈，回甘香甜。',
+                descEn: 'Premium whole-leaf Oolong harvested from bio-diverse alpine gardens. Safe from pesticides, carrying full traceability.',
+                origin: '臺灣阿里山 / Alishan, Taiwan',
+                material: '阿里山手採烏龍 / Premium Oolong Tea',
+                pack: '避光再生鐵罐 / Eco Tin Can',
+                tags: ['🌿 在地農耕', '📍 產地溯源'],
+                tagsEn: ['🌿 Alpine Organic', '📍 Fully Traceable'],
+                images: [
+                    'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=800'
+                ],
+                reviews: []
+            },
+            {
+                id: 12,
+                category: '文具用品',
+                categoryEn: 'Stationery',
+                name: '植物基環保原子筆',
+                nameEn: 'Plant-Based Eco Ballpoint Pen',
+                price: 180,
+                desc: '筆身主體由玉米聚乳酸等植物基質料高壓擠成。丟棄後於適當工業環境下可快速分解，大幅減少難以回收的塑膠文具堆積。',
+                descEn: 'Polylactic acid structure composed of non-food starch crops. Solid ink flow with dynamic eco refill systems.',
+                origin: '臺灣新北 / New Taipei, Taiwan',
+                material: '玉米澱粉生物基 / Corn-starch PLA Base',
+                pack: '牛皮紙卡吊套 / Craft Paper Pack',
+                tags: ['♻️ 生物可降解', '📍 零塑文具'],
+                tagsEn: ['♻️ Biodegradable', '📍 Plastic-free Base'],
+                images: [
+                    'https://images.unsplash.com/photo-1590005354167-6da97870c913?auto=format&fit=crop&q=80&w=800'
+                ],
+                reviews: []
+            }
+        ];
+
+        // 雙語翻譯字典
+        const translations = {
+            zh: {
+                "top-bar-announce": "🌿 臺灣原鄉綠色採購首選：每一筆選品訂購皆支持部落共創與林下永續生態發展",
+                "nav-badge": "B2B 貿易賦能",
+                "nav-home": "首頁",
+                "nav-about": "品牌起源",
+                "nav-catalog": "選品型錄",
+                "nav-services": "經貿服務",
+                "nav-contact": "聯絡我們",
+                "btn-consult": "預約採購諮詢",
+                
+                // 首頁 Hero
+                "hero-tagline": "從文化轉譯邁向國際經貿 · 賦能企業採購永續指標",
+                "hero-title": "傳承部落智慧<br><span class=\"text-brand-green\">定義企業永續新高度</span>",
+                "hero-desc": "LiMA 匯聚來自全台原民部落及友善土地的低碳選品。透過虛實通路與 B2B 貿易賦能，將原民工藝的精湛品質，轉化為守護山林與文化傳承的具體能量。",
+                "btn-hero-catalog": "瀏覽永續型錄",
+                "btn-hero-about": "了解品牌起源",
+                "highlight-tag": "Highlight 亮點廠商",
+                "project-code": "專案代號",
+
+                // 數據指標
+                "stat-1-lbl": "合作原民部落及永續品牌",
+                "stat-2-lbl": "嚴格永續資材與公平定價",
+                "stat-3-lbl": "年度預計綠色物流減碳效益",
+
+                // 精選亮點
+                "featured-tag": "FEATURED SELECTION",
+                "featured-title": "本季精選永續亮點",
+                "featured-subtitle": "融合古老原鄉敲打與林下栽植技術，在現代商務美學中，綻放真實的生態尊嚴。",
+                "tag-featured": "首推工藝",
+                "prod-1-cat": "亮點工藝 / 環境友善",
+                "prod-1-desc-short": "以天然苧麻纖維手織，質地透氣柔滑，結合草木植染與環境共生精神。",
+                "prod-2-cat": "生態有機 / 資源循環",
+                "prod-2-desc-short": "嚴選地中海小農冷壓初榨技術，採用零碳足跡永續灌溉與友善農法栽種。",
+                "prod-3-cat": "原鄉社會 / 純手工藝",
+                "prod-3-desc-short": "採用台灣純天然草本配方，無人工化學添加，包裝百分之百採無塑紙漿。",
+                "btn-view-detail": "探索詳情",
+                "social-hub-title": "跨越山海的社群對話",
+                "social-hub-subtitle": "追蹤 LiMA 官方粉絲專頁與 Instagram，即時掌握最新原鄉低碳商品動態與部落工藝紀實。",
+                "fb-badge": "官方粉專",
+                "fb-feed-text": "從 2017 年的「ayoi」原民精品通路開始，我們攜手走過臺北、臺東與金門的虛實商務軌跡。今日，全新的「LiMA」品牌以南島語系的攜手共好為名，全面升級為 B2B 經貿貿易賦能平台。不論是天然構樹皮衣的文化轉譯，還是高山炭焙茶飲的綠色採購，LiMA 為全球企業夥伴建構最具溫度的 ESG 減碳採購渠道！",
+
+                // 價值承諾
+                "values-eyebrow": "SELECTION STANDARDS",
+                "values-title-main": "滿足商業美感的同時，實踐文化的尊敬與賡續",
+                "values-desc-main": "我們為選品設立了極嚴格的永續檢核標準，涵蓋以下四大核心精神：",
+                "v1-title": "天然材質",
+                "v1-desc": "優先使用有機、可再生或植物性天然資材，排除化學重金屬殘留。",
+                "v2-title": "循環設計",
+                "v2-desc": "從研發到包裝均落實減塑、輕量化與可生物分解，推崇循環經濟。",
+                "v3-title": "公平貿易",
+                "v3-desc": "落實合理定價補貼，利潤直接留存在地部落工坊，支持穩定生活環境。",
+                "v4-title": "在地優先",
+                "v4-desc": "60% 以上選品短鏈製造，降低物流所衍生的碳足跡，深耕在地生命力。",
+
+                // 關於我們
+                "about-title": "文化轉譯 · 產業規模化",
+                "about-subtitle": "從 2017 創立全國性原民通路品牌，到如今轉型為多元貿易與 B2B 經貿整合平台，LiMA 見證了臺灣原民智慧航向國際新格局的演進史。",
+                "about-origin-title": "「ayoi」的初心：數位與實體的建構",
+                "about-origin-p1": "回顧臺灣原住民族商品通路的發展軌跡，是一段從「文化轉譯」邁向「產業規模化」的演進史。原民會於 2017 年推出「ayoi」品牌，以雅美語（達悟語）的「歡迎/謝謝」為文化語彙。本公司榮幸於此時期承接原民會任務，從零開始建構原民品牌的實體與數位基礎。",
+                "about-origin-p2": "自品牌創始之初便深耕其中，見證並參與了每一個關鍵節點。團隊不僅成功布建了包含臺東、臺北、金門等地的實體通路據點，更創立了首個全國性的原民精品電商平台。即便在疫情肆虐的嚴峻時期，本團隊仍秉持堅毅的專業韌性與使命感，成功推動以「ayoi」為核心的文化識別深入主流市場，將原民工藝的精湛品質與文化原真性，轉化為大眾公認的卓越價值。",
+                "about-lima-title": "「LiMA」的展望：B2B 經貿整合平台",
+                "about-lima-p1": "隨著市場需求逐步擴張，「LiMA」品牌應運而生，意指南島語族的「五（LIMA）」，代表著資源匯集與攜手共好的核心精神。",
+                "about-lima-p2": "LiMA 的出現，旨在重新整合部落工坊與在地產品，藉由數位平台與實體通路並進的策略，建構出多角化經營的中心平台模式。面對全球供應鏈重組的局勢，本階段將不再侷限於傳統零售，而是致力將 LiMA 提升為具備專業經貿實力的國際通路整合者，轉型為 B2B 貿易賦能平台，藉此厚植品牌在變動市場中的營運韌性。",
+                
+                "timeline-title": "LiMA 發展軌跡",
+                "t1-title": "ayoi 品牌誕生",
+                "t1-desc": "承接原民會重要任務，建置數位精品電商與臺北、臺東、金門實體通路，開啟文化轉譯篇章。",
+                "t2-title": "堅毅前行與數位扎根",
+                "t2-desc": "於全球疫情期間推展全國虛實整合商務，使原民商品深度與主流 ESG 商務綠色採購接軌。",
+                "t3-title": "「LiMA」新局誕生",
+                "t3-desc": "南島語「五」指攜手共好，建立多角化中心平台，聚合全台百家部落工坊產品線。",
+                "t4-title": "B2B 貿易賦能與國際對接",
+                "t4-desc": "成功轉型為國際通路整合者。引進 Scope 3 減碳報告，為跨國供應鏈提供大宗與企業客製綠色經貿服務。",
+
+                // 經貿服務
+                "services-eyebrow": "B2B Trade Platform",
+                "services-title": "B2B 貿易與國際經貿賦能",
+                "services-subtitle": "不只提供優質選品，我們更是您最堅固的 ESG 國際供應鏈經貿戰略夥伴。",
+                "s1-title": "國際通路經貿整合",
+                "s1-desc": "扮演跨國通路整合角色，將原民傳統工藝、友善茶葉等精品整合輸出，打破地域限制，接軌全球中高端主流消費市場。",
+                "s2-title": "B2B 多角化經營模式",
+                "s2-desc": "依據跨國企業大宗採購規範（FSC/GOTS/公平貿易標準等），打造穩定的材料回溯體系，全方位排除採購供應鏈風險。",
+                "s3-title": "Scope 3 減碳報告履歷",
+                "s3-desc": "LiMA 經貿方案隨附透明的永續追溯履歷與範疇三（Scope 3）綠色減碳量化評估，直接對應企業年度永續報告書。",
+                "s4-title": "多方資源匯集共榮",
+                "s4-desc": "建立中心平台運營模式。結合政府指導與部落產製端，建立短鏈綠色物流與合理的合理溢價補貼，共創極佳社會正面效益。",
+
+                // 目錄頁
+                "catalog-page-title": "LiMA 永續選品目錄",
+                "catalog-page-subtitle": "每一款選品均通過高標準 ESG 認證。您可透過下方分類快速篩選，量身訂製最適當的綠色商業提案。",
+                "detail-back-btn": "返回選品目錄",
+                "qty-label": "預訂數量",
+                "btn-add-inquiry": "加入企業詢問清單",
+                "tab-spec": "詳細規格",
+                "tab-cert": "永續認證",
+                "tab-reviews": "顧客評價",
+                "detail-shipping-note": "含稅 · 全台滿NT$1,500免運 (2-4工作天快速出貨)",
+                "total-review-lbl": "共 48 則評估",
+
+                // 產品規格欄
+                "spec-cat": "分類",
+                "spec-origin": "產地",
+                "spec-material": "材質",
+                "spec-pack": "包裝方式",
+                "cert-gots": "GOTS 有機紡織標準",
+                "cert-gots-desc": "核查材料全溯源，確認製造過程中無任何化學或有害添加物。",
+                "cert-ft": "公平貿易規範",
+                "cert-ft-desc": "承諾保障在地原民創作者穩定工作權益，落實合理定價機制。",
+                "cert-biodeg": "100% 生物可分解",
+                "cert-biodeg-desc": "使用純棉線、無塑標籤，產品使用週期結束後，可完全回歸大地。",
+
+                // 聯絡我們
+                "contact-title": "與我們一同<br>開啟永續對話",
+                "contact-desc": "無論您是企業綠色採購人員，或是想洽談品牌合作的原鄉工坊創作者，我們都將提供最即時、專業的支援服務。",
+                "contact-email-lbl": "企業洽談信箱",
+                "contact-email-time": "24 小時內極速回信",
+                "contact-line-lbl": "LINE 官方帳號",
+                "contact-line-time": "工作日 10:00 - 18:00 即時客服",
+                "cform-title": "傳送諮詢意向",
+                "cform-subtitle": "填寫以下欄位，我們將在 1 個工作天內，由專屬顧問為您遞交專案提案。",
+                "cform-name": "姓名 *",
+                "cform-email": "信箱 *",
+                "cform-interest": "需求選品項目",
+                "cform-opt-1": "有機苧麻多功能毯",
+                "cform-opt-2": "冷壓初榨橄欖油",
+                "cform-opt-3": "零廢棄潔顏皂磚",
+                "cform-opt-other": "其他永續專案規劃",
+                "cform-message": "需求內容說明 *",
+                "btn-submit-contact": "確認傳送諮詢",
+                "csuccess-title": "我們已收到您的提案諮詢！",
+                "csuccess-desc": "專屬永續採購顧問正審查您的需求。我們將在 1 個工作天內回傳最佳商業提案。感謝您的支持！",
+                "btn-back-home": "返回首頁",
+                "faq-title": "常見問答 FAQ",
+                "q1-title": "LiMA 目前支援哪些採購形式？",
+                "q1-desc": "我們支援個人日常選購及大宗企業採購（可提供客製包裝、專屬溯源減碳報告以及品牌聯名壓字等客製服務）。",
+                "q2-title": "如何得知所採購商品的綠色足跡？",
+                "q2-desc": "大宗企業專案採購，皆會於出貨時隨附一份透明的「Scope 3 減碳履歷評估報告」，方便各型企業撰寫年度永續經營報告書。",
+
+                // 頁尾
+                "footer-brand-p": "Bold ideas, beautifully executed. 我們串聯部落智慧與當代企業，提供高水準、可物料溯源、且真正具備溫度的永續經貿整合方案。",
+                "footer-consult-btn": "預約 10 分鐘免費顧問洽談",
+                "footer-serv-1": "企業尊榮節慶禮贈客製",
+                "footer-serv-2": "低碳綠色辦公日常茶水",
+                "footer-serv-3": "林下永續 B2B 供應鏈賦能",
+                "footer-serv-4": "大宗採購 ESG 年度報告對應",
+                "footer-copyright": "永續選品型錄. 版權所有. 臺灣製造與經貿推廣",
+                "footer-terms": "使用條款",
+                "footer-privacy": "隱私政策",
+
+                // 彈出表單 (Modal)
+                "modal-title": "預約永續採購顧問諮詢",
+                "modal-subtitle": "填寫以下資訊，我們的永續專員將於 24 小時內與您聯繫，提供適合您企業規格的綠色禮贈與永續提案。",
+                "form-company-lbl": "企業名稱",
+                "form-company-ph": "例如：LiMA 永續股份有限公司",
+                "form-name-lbl": "聯絡人姓名",
+                "form-name-ph": "陳小姐 / 林先生",
+                "form-email-lbl": "企業信箱",
+                "form-interest-lbl": "我有興趣的方案",
+                "opt-1": "精選系列商品（有機手織 / 友善農作等）",
+                "opt-2": "企業節慶永續採購大宗客製",
+                "form-submit-btn": "確認送出預約",
+                "success-title": "預約送出成功！",
+                "success-desc": "專屬的 B2B 經貿採購顧問將在 24 小時內與您聯繫，協助推進您企業的 ESG 藍圖。",
+                "success-close-btn": "關閉視窗"
+            },
+            en: {
+                "top-bar-announce": "🌿 Premier Taiwan Indigenous Sourcing: Every purchase directly supports tribal co-creation and under-canopy sustainable forest ecology",
+                "nav-badge": "B2B Trade Enabled",
+                "nav-home": "Home",
+                "nav-about": "Our Origin",
+                "nav-catalog": "Catalog",
+                "nav-services": "Services",
+                "nav-contact": "Contact",
+                "btn-consult": "Book Consultation",
+                
+                // Home Hero
+                "hero-tagline": "Fusing Cultural Translation with Global Trade · Empowering ESG Strategic Purchasing",
+                "hero-title": "Inherit Tribal Wisdom<br><span class=\"text-brand-green\">Define New Heights of ESG</span>",
+                "hero-desc": "LiMA consolidates low-carbon masterpieces from Taiwan’s indigenous communities. Through physical integration and B2B trade enablement, we translate native craftsmanship into sustainable economic momentum.",
+                "btn-hero-catalog": "Browse Catalog",
+                "btn-hero-about": "Learn Our Origin",
+                "highlight-tag": "Featured Brand",
+                "project-code": "Project Code",
+
+                // Stats
+                "stat-1-lbl": "Indigenous Community & Eco Partners",
+                "stat-2-lbl": "Eco-Sourced Materials & Fair Price",
+                "stat-3-lbl": "Annual Scope 3 Transport Carbon Offset",
+
+                // Featured
+                "featured-tag": "FEATURED SELECTION",
+                "featured-title": "Seasonal Highlight Masterpieces",
+                "featured-subtitle": "Blending ancient bark-cloth beating with sustainable forest canopy agriculture to elevate premium corporate gifting.",
+                "tag-featured": "Masterpiece",
+                "prod-1-cat": "Artisan Craft / Earth Friendly",
+                "prod-1-desc-short": "Handwoven with natural ramie fibers, creating a breathable texture that honors local tribal traditions.",
+                "prod-2-cat": "Bio-organic / Circular Sourced",
+                "prod-2-desc-short": "Extra virgin olive oil cold-pressed from local sustainable small farms utilizing carbon-neutral methods.",
+                "prod-3-cat": "Social Impact / Handcrafted",
+                "prod-3-desc-short": "Formulated with pure active herbs inside an unbleached zero-waste biodegradable packaging.",
+                "btn-view-detail": "Details",
+                "social-hub-title": "Cross-Mountain Social Connection",
+                "social-hub-subtitle": "Follow LiMA's official social media platforms to witness remote forest workshops and authentic indigenous heritage.",
+                "fb-badge": "Official Page",
+                "fb-feed-text": "Starting from the 'ayoi' boutique indigenous brand launched in 2017, we built the digital and physical commerce pathways in Taipei, Taitung, and Kinmen. Today, 'LiMA' (meaning 'five' in Austronesian languages, representing holding hands) is fully upgraded into a B2B trade enablement platform. From bark-cloth art to alpine tea sourcing, we offer global partners the warmest ESG-compliant procurement gateway!",
+
+                // Values
+                "values-eyebrow": "SELECTION STANDARDS",
+                "values-title-main": "Ensuring corporate aesthetics while honoring ancient local sovereignty",
+                "values-desc-main": "Every cataloged item undergoes rigorous verification based on our 4 sustainability pillars:",
+                "v1-title": "Traceable Materials",
+                "v1-desc": "Priority given to organic, renewable, or wild-harvested plant fibers, free of toxic chemicals.",
+                "v2-title": "Circular Design",
+                "v2-desc": "Emphasizing minimalist packaging, lightweight design, and compostable life cycles.",
+                "v3-title": "Fair Trade",
+                "v3-desc": "Securing fair wages that are directly reinvested into local indigenous workshops to foster stable communities.",
+                "v4-title": "Localized Sourcing",
+                "v4-desc": "Over 60% of selections short-shipped, actively slashing transport and logistical carbon footprints.",
+
+                // About
+                "about-title": "Cultural Translation · Industrial Scaling",
+                "about-subtitle": "From building the nationwide indigenous channel brand in 2017 to transforming into an international B2B trade enablement platform, LiMA charts the global evolution of Taiwan's tribal heritage.",
+                "about-origin-title": "The Origin of 'ayoi': Laying Digital & Physical Groundwork",
+                "about-origin-p1": "The trajectory of Taiwan's indigenous product channels represents a transition from 'cultural translation' to 'industrial scaling.' In 2017, the Council of Indigenous Peoples launched the brand 'ayoi' (meaning 'welcome/thank you' in the Yami/Tao language). We were deeply honored to build 'ayoi' from scratch, establishing both physical stores and a nationwide premium e-commerce platform.",
+                "about-origin-p2": "We witnessed and shaped every key milestone from the brand's infancy. Our team successfully deployed brick-and-mortar storefronts in Taitung, Taipei, and Kinmen while driving a unified digital e-commerce presence. Even during the peak of global pandemics, our resilient professionals scaled the 'ayoi' identity into mainstream markets, transforming indigenous heritage into widely recognized commercial value.",
+                "about-lima-title": "The Vision of 'LiMA': A B2B Trade Enablement Platform",
+                "about-lima-p1": "As market demands grew, the brand 'LiMA' was introduced. Meaning 'five' in many Austronesian languages, it symbolizes the convergence of resources and hand-in-hand collaboration.",
+                "about-lima-p2": "LiMA was created to integrate indigenous workshops and local products under a multi-channel hub. Facing a shifting global supply chain, this phase moves beyond traditional retail. We are committed to transforming LiMA into an international channel integrator and B2B trade enablement platform, solidifying operational resilience in dynamic markets.",
+                
+                "timeline-title": "LiMA Journey Timeline",
+                "t1-title": "The Launch of 'ayoi'",
+                "t1-desc": "Commissioned by the Council of Indigenous Peoples to construct the digital platform and physical stores in Taipei, Taitung, and Kinmen.",
+                "t2-title": "Resilience & Digital Integration",
+                "t2-desc": "Scaled virtual-physical indigenous retail channels throughout the pandemic, directly linking indigenous creators with corporate ESG buyers.",
+                "t3-title": "The Rise of 'LiMA'",
+                "t3-desc": "Created the 'LiMA' brand (Austronesian 'five'), integrating a centralized platform to connect over a hundred rural artisan collectives.",
+                "t4-title": "B2B & Global Sourcing Integration",
+                "t4-desc": "Fully transformed into an international B2B trade integrator. Rolled out Scope 3 carbon reduction metrics and custom green supply chains.",
+
+                // Services
+                "services-eyebrow": "B2B Trade Platform",
+                "services-title": "B2B Sourcing & Trade Enablement",
+                "services-subtitle": "Beyond premium products, we serve as your resilient global ESG trade and strategic supply chain partner.",
+                "s1-title": "International Sourcing Integration",
+                "s1-desc": "Serving as a cross-border channel integrator, exporting premium indigenous crafts and alpine tea into global high-end consumer markets.",
+                "s2-title": "B2B Multi-channel Enablement",
+                "s2-desc": "Building robust traceability networks compliant with corporate audit codes (FSC, GOTS, and Fair Trade) to mitigate supply chain risk.",
+                "s3-title": "Scope 3 Carbon Tracking",
+                "s3-desc": "All corporate sourcing solutions are bundled with carbon footprints and Scope 3 analytics for your annual ESG sustainability reports.",
+                "s4-title": "Resource Convergence & Co-creation",
+                "s4-desc": "Fostering an ecosystem that aligns government directives with local workshops, utilizing short-chain logistics to maximize positive social impact.",
+
+                // Catalog
+                "catalog-page-title": "Selected Sustainable Catalog",
+                "catalog-page-subtitle": "High-end corporate selections meeting strict ESG criteria. Search or filter below to structure your bespoke program.",
+                "detail-back-btn": "Back to Catalog",
+                "qty-label": "Quantity",
+                "btn-add-inquiry": "Add to Corporate Inquiry List",
+                "tab-spec": "Specifications",
+                "tab-cert": "Certifications",
+                "tab-reviews": "Client Reviews",
+                "detail-shipping-note": "Tax Included · Free Shipping over NT$1,500 (2-4 days fast dispatch)",
+                "total-review-lbl": "48 customer reviews",
+
+                // Spec
+                "spec-cat": "Category",
+                "spec-origin": "Sourcing",
+                "spec-material": "Material Sourcing",
+                "spec-pack": "Packaging Sourced",
+                "cert-gots": "GOTS Organic Standard",
+                "cert-gots-desc": "Rigorous verification from seed to yarn, guaranteeing zero chemical additives.",
+                "cert-ft": "Fair-Trade Compliance",
+                "cert-ft-desc": "Committed to guaranteeing safe wages and ethical environments for rural artisans.",
+                "cert-biodeg": "100% Biodegradable",
+                "cert-biodeg-desc": "Uses only natural stitching threads, allowing full return to clean soil.",
+
+                // Contact Us
+                "contact-title": "Initiate Eco-Sourced Conversations",
+                "contact-desc": "Whether looking to secure custom corporate gift batches or discuss regional artisanal onboarding, our ESG team is ready to assist.",
+                "contact-email-lbl": "Corporate Email",
+                "contact-email-time": "Guaranteed response within 24hr",
+                "contact-line-lbl": "LINE Official Account",
+                "contact-line-time": "Available workdays 10:00 - 18:00",
+                "cform-title": "Submit Partnership Goals",
+                "cform-subtitle": "Provide your details, and our procurement advisors will deliver a customized proposal in 1 business day.",
+                "cform-name": "Name *",
+                "cform-email": "Corporate Email *",
+                "cform-interest": "Interested Curation",
+                "cform-opt-1": "Organic Ramie Multi-use Blanket",
+                "cform-opt-2": "Cold-Pressed Virgin Olive Oil",
+                "cform-opt-3": "Zero-Waste Facial Soap Bar",
+                "cform-opt-other": "Bespoke Corporate Program Suration",
+                "cform-message": "Request Details *",
+                "btn-submit-contact": "Send Proposal",
+                "csuccess-title": "Inquiry successfully submitted!",
+                "csuccess-desc": "Our ESG advisor is reviewing your goals. A customized proposal will be returned to your inbox within 1 business day.",
+                "btn-back-home": "Return to Home",
+                "faq-title": "Frequently Asked Questions",
+                "q1-title": "What purchasing scales do you support?",
+                "q1-desc": "We support standard retail as well as customized corporate bulk orders, including branded sleeves and traceable footprint metrics.",
+                "q2-title": "How do we trace the eco metrics of our purchase?",
+                "q2-desc": "All bulk custom orders are shipped with a comprehensive Scope 3 Traceability report for corporate ESG records.",
+
+                // Footer
+                "footer-brand-p": "Bold ideas, beautifully executed. We bridge tribal wisdom and modern businesses with premium, fully traceable, carbon-conscious solutions.",
+                "footer-consult-btn": "Book 10-Min Free Consultation",
+                "footer-serv-1": "Bespoke Corporate Holiday Gifting",
+                "footer-serv-2": "Low-Carbon Office Pantry Supplies",
+                "footer-serv-3": "B2B Sourcing & Supply Chain Integration",
+                "footer-serv-4": "Scope 3 Carbon Offset Data Integration",
+                "footer-copyright": "Sustainable Catalog. All Rights Reserved.",
+                "footer-terms": "Terms of Service",
+                "footer-privacy": "Privacy Policy",
+
+                // Modal
+                "modal-title": "Schedule ESG Consultation",
+                "modal-subtitle": "Provide your info, and our ESG procurement specialists will connect with custom catalog details within 24 hours.",
+                "form-company-lbl": "Company Name",
+                "form-company-ph": "e.g., LiMA Green Enterprise Co., Ltd.",
+                "form-name-lbl": "Contact Person",
+                "form-name-ph": "Ms. Chen / Mr. Lin",
+                "form-email-lbl": "Corporate Email",
+                "form-interest-lbl": "Preferred Program",
+                "opt-1": "Premium Handicrafts Suration",
+                "opt-2": "Bespoke Large-Scale Corporate Holiday Gifts",
+                "form-submit-btn": "Submit Request",
+                "success-title": "Request Successfully Submitted!",
+                "success-desc": "Thank you for championing sustainability. Our green B2B procurement specialist will contact you via email within 24 hours.",
+                "success-close-btn": "Close Window"
+            }
+        };
+
+        let currentLang = 'zh';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            // 翻譯頁面所有 data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    if (translations[currentLang][key].includes('<')) {
+                        el.innerHTML = translations[currentLang][key];
+                    } else {
+                        el.textContent = translations[currentLang][key];
+                    }
+                }
+            });
+
+            // 翻譯 placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[currentLang][key]) {
+                    el.setAttribute('placeholder', translations[currentLang][key]);
+                }
+            });
+
+            // 切換按鈕語系文字
+            const btnText = currentLang === 'zh' ? 'English' : '中文 (ZH)';
+            document.getElementById('lang-btn-text').textContent = btnText;
+
+            // 重新渲染商品目錄
+            renderCatalogGrid();
+
+            // 如果目前在產品詳細頁，動態刷新該頁語系
+            if (window.location.hash.startsWith('#product-')) {
+                const productId = parseInt(window.location.hash.split('-')[1]);
+                renderProductDetail(productId);
+            }
+        }
+
+        // ================= 輪播圖數據切換 =================
+        const heroFeatures = [
+            {
+                badge: { zh: '環境生態', en: 'Eco-Environment' },
+                title: { zh: '有機苧麻多功能毯', en: 'Organic Ramie Blanket' },
+                desc: { zh: '採用自然有機農作，搭配台灣台東手織技術。親膚防潮，生命週期結束可100%自然降解。', en: 'Sustainably sourced from Alishan forests. Handcrafted with non-toxic botanical colors.' },
+                image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=800',
+                code: 'LIMA-001'
+            },
+            {
+                badge: { zh: '循環設計', en: 'Circular Sourced' },
+                title: { zh: '冷壓初榨橄欖油', en: 'Cold-Pressed Olive Oil' },
+                desc: { zh: '採用地中海傳統冷壓製法，最大程度降低能源損耗，封存純淨抗氧化營養素。', en: 'Preserving premium polyphenols without relying on heavy chemical refinery.' },
+                image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=800',
+                code: 'LIMA-002'
+            },
+            {
+                badge: { zh: '原鄉社會', en: 'Indigenous Impact' },
+                title: { zh: '零廢棄潔顏皂磚', en: 'Zero-Waste Soap Bar' },
+                desc: { zh: '全採無塑壓花再生紙漿包裝，配合冷製熟成油脂配方，呵護敏弱膚質。', en: 'Lathers gently with clean essential botanical oils, protecting mountain water tables.' },
+                image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=800',
+                code: 'LIMA-003'
+            }
+        ];
+
+        let currentHeroIndex = 0;
+        function switchHeroFeature(index) {
+            currentHeroIndex = index;
+            const data = heroFeatures[index];
+            document.getElementById('hero-feature-badge').textContent = data.badge[currentLang];
+            document.getElementById('hero-feature-title').textContent = data.title[currentLang];
+            document.getElementById('hero-feature-desc').textContent = data.desc[currentLang];
+            document.getElementById('hero-feature-img').src = data.image;
+            document.getElementById('hero-feature-code').textContent = data.code;
+
+            document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('bg-brand-green');
+                    dot.classList.remove('bg-zinc-600');
+                } else {
+                    dot.classList.remove('bg-brand-green');
+                    dot.classList.add('bg-zinc-600');
+                }
+            });
+        }
+
+        // ================= 商品目錄動態渲染 =================
+        let activeCategory = 'all';
+        let activeSort = 'default';
+
+        function renderCatalogGrid() {
+            const grid = document.getElementById('catalog-grid');
+            if (!grid) return;
+
+            // 1. 進行分類篩選
+            let filtered = productsData;
+            if (activeCategory !== 'all') {
+                filtered = productsData.filter(p => p.category === activeCategory);
+            }
+
+            // 2. 進行價格排序
+            if (activeSort === 'low-high') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (activeSort === 'high-low') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else {
+                filtered.sort((a, b) => a.id - b.id); // 預設排序
+            }
+
+            // 3. 生成 HTML 卡片
+            grid.innerHTML = '';
+            filtered.forEach(p => {
+                const name = currentLang === 'zh' ? p.name : p.nameEn;
+                const desc = currentLang === 'zh' ? p.desc : p.descEn;
+                const cat = currentLang === 'zh' ? p.category : p.categoryEn;
+                const tags = currentLang === 'zh' ? p.tags : p.tagsEn;
+
+                const card = document.createElement('div');
+                card.className = "group cursor-pointer bg-brand-card rounded-2xl overflow-hidden border border-zinc-800 flex flex-col justify-between hover:border-brand-green/30 transition-all";
+                card.setAttribute('onclick', `navigateTo('product-${p.id}')`);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="aspect-[4/3] overflow-hidden relative">
+                            <img src="${p.images[0]}" alt="${name}" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105">
+                            <span class="absolute top-3 left-3 bg-zinc-950/90 text-brand-green text-[10px] font-bold px-2 py-0.5 rounded-full border border-zinc-800">${tags[0]}</span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <span class="text-[10px] font-semibold text-zinc-500 tracking-widest uppercase">${cat}</span>
+                            <h3 class="text-lg font-bold text-white group-hover:text-brand-green transition-colors serif-font">${name}</h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed line-clamp-2">${desc}</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0 flex justify-between items-center text-xs">
+                        <span class="text-brand-green font-mono font-bold">NT$ ${p.price.toLocaleString()}</span>
+                        <span class="text-zinc-500 group-hover:text-white flex items-center space-x-1 transition-colors">
+                            <span>${currentLang === 'zh' ? '展開詳情' : 'Details'}</span>
+                            <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function filterCatalog(category, btn) {
+            activeCategory = category;
+            document.querySelectorAll('.catalog-filter-btn').forEach(b => {
+                b.className = "catalog-filter-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800";
+            });
+            btn.className = "catalog-filter-btn px-4 py-2 rounded-full text-xs font-bold transition-all bg-brand-green text-zinc-950";
+            renderCatalogGrid();
+        }
+
+        function sortCatalog(val) {
+            activeSort = val;
+            renderCatalogGrid();
+        }
+
+        // ================= 產品詳細頁動態渲染 =================
+        let detailQty = 1;
+
+        function renderProductDetail(id) {
+            const product = productsData.find(p => p.id === id);
+            if (!product) return;
+
+            // 語系轉換
+            const name = currentLang === 'zh' ? product.name : product.nameEn;
+            const desc = currentLang === 'zh' ? product.desc : product.descEn;
+            const cat = currentLang === 'zh' ? product.category : product.categoryEn;
+            const tags = currentLang === 'zh' ? product.tags : product.tagsEn;
+            const reviews = currentLang === 'zh' ? product.reviews : product.reviews.map(r => ({ user: r.userEn, comment: r.commentEn }));
+
+            // 渲染 DOM 核心欄位
+            document.getElementById('detail-category').textContent = cat;
+            document.getElementById('detail-title').textContent = name;
+            document.getElementById('detail-price').textContent = `NT$ ${product.price.toLocaleString()}`;
+            document.getElementById('detail-desc').textContent = desc;
+
+            // 主圖與縮圖庫
+            document.getElementById('detail-main-img').src = product.images[0];
+            const thumbsContainer = document.getElementById('detail-thumbs');
+            thumbsContainer.innerHTML = '';
+            product.images.forEach((imgUrl, idx) => {
+                const thumb = document.createElement('div');
+                thumb.className = `aspect-square rounded-xl overflow-hidden cursor-pointer border-2 ${idx === 0 ? 'border-brand-green' : 'border-zinc-900'} bg-zinc-950`;
+                thumb.setAttribute('onclick', `switchDetailImage('${imgUrl}', this)`);
+                thumb.innerHTML = `<img src="${imgUrl}" class="w-full h-full object-cover">`;
+                thumbsContainer.appendChild(thumb);
+            });
+
+            // 永續認證標籤
+            const tagsContainer = document.getElementById('detail-tags');
+            tagsContainer.innerHTML = '';
+            tags.forEach(t => {
+                const badge = document.createElement('span');
+                badge.className = "bg-brand-green/10 text-brand-green text-[10px] font-bold px-3 py-1 rounded-full border border-brand-green/20";
+                badge.textContent = t;
+                tagsContainer.appendChild(badge);
+            });
+
+            // 規格表格數值動態更新
+            document.getElementById('spec-val-category').textContent = cat;
+            document.getElementById('spec-val-origin').textContent = product.origin;
+            document.getElementById('spec-val-material').textContent = product.material;
+            document.getElementById('spec-val-pack').textContent = product.pack;
+
+            // 評分與評論
+            document.getElementById('detail-rating-text').textContent = currentLang === 'zh' ? `4.9 分 (共 48 則顧客評價)` : `4.9 rating (48 verified reviews)`;
+            const reviewsList = document.getElementById('detail-reviews-list');
+            reviewsList.innerHTML = '';
+            if (reviews.length > 0) {
+                reviews.forEach(r => {
+                    const rev = document.createElement('div');
+                    rev.className = "bg-brand-card p-6 rounded-2xl border border-zinc-900 space-y-2";
+                    rev.innerHTML = `
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-white text-sm">${r.user}</span>
+                            <span class="text-zinc-500 text-xs font-mono">2026-05</span>
+                        </div>
+                        <p class="text-zinc-400 text-xs leading-relaxed">${r.comment}</p>
+                    `;
+                    reviewsList.appendChild(rev);
+                });
+            } else {
+                const emptyMsg = document.createElement('p');
+                emptyMsg.className = "text-zinc-500 text-xs italic";
+                emptyMsg.textContent = currentLang === 'zh' ? "尚無評論" : "No reviews yet.";
+                reviewsList.appendChild(emptyMsg);
+            }
+
+            // 重設數量
+            detailQty = 1;
+            document.getElementById('qty-val').textContent = detailQty;
+
+            lucide.createIcons();
+        }
+
+        function switchDetailImage(url, thumbEl) {
+            document.getElementById('detail-main-img').src = url;
+            document.querySelectorAll('#detail-thumbs div').forEach(div => {
+                div.className = "aspect-square rounded-xl overflow-hidden cursor-pointer border-2 border-zinc-900 bg-zinc-950";
+            });
+            thumbEl.className = "aspect-square rounded-xl overflow-hidden cursor-pointer border-2 border-brand-green bg-zinc-950";
+        }
+
+        function changeQty(diff) {
+            detailQty = Math.max(1, detailQty + diff);
+            document.getElementById('qty-val').textContent = detailQty;
+        }
+
+        function toggleWishlist(btn) {
+            btn.classList.toggle('border-brand-green');
+            btn.classList.toggle('text-brand-green');
+        }
+
+        function switchProductTab(tabName) {
+            document.querySelectorAll('[id^="tab-btn-"]').forEach(btn => {
+                btn.className = "px-6 py-3 border-b-2 border-transparent text-zinc-400 hover:text-white transition-all";
+            });
+            document.getElementById(`tab-btn-${tabName}`).className = "px-6 py-3 border-b-2 border-brand-green text-white font-bold transition-all";
+
+            document.querySelectorAll('.product-tab-content').forEach(div => div.classList.add('hidden'));
+            document.getElementById(`product-tab-${tabName}`).classList.remove('hidden');
+        }
+
+        // ================= SPA 路由控制 (Client Router) =================
+        const pageContainers = document.querySelectorAll('.page-container');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function navigateTo(route) {
+            window.location.hash = route;
+        }
+
+        function handleRoute() {
+            const hash = window.location.hash || '#home';
+            let route = hash.replace('#', '');
+
+            pageContainers.forEach(container => container.classList.add('hidden'));
+
+            if (route.startsWith('product-')) {
+                const productId = parseInt(route.split('-')[1]);
+                const targetPage = document.getElementById('page-product');
+                if (targetPage) {
+                    renderProductDetail(productId);
+                    targetPage.classList.remove('hidden');
+                }
+            } else {
+                const targetPage = document.getElementById(`page-${route}`);
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                } else {
+                    document.getElementById('page-home').classList.remove('hidden');
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            updateNavHighlights(route);
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        function updateNavHighlights(activeRoute) {
+            navLinks.forEach(link => {
+                const linkRoute = link.getAttribute('data-route');
+                if (linkRoute === activeRoute) {
+                    link.className = "nav-link text-brand-green border-brand-green transition-colors py-2 border-b-2";
+                } else {
+                    link.className = "nav-link text-zinc-400 hover:text-brand-green transition-colors py-2 border-b-2 border-transparent";
+                }
+            });
+        }
+
+        // ================= 手機版下拉與 FAQ 交互 =================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function toggleFaq(card) {
+            const p = card.querySelector('p');
+            const icon = card.querySelector('[data-lucide]');
+            p.classList.toggle('hidden');
+            if (p.classList.contains('hidden')) {
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                icon.style.transform = 'rotate(45deg)';
+            }
+        }
+
+        // ================= 社群 Tab 切換 =================
+        function switchSocialTab(platform) {
+            const igTab = document.getElementById('social-tab-instagram');
+            const fbTab = document.getElementById('social-tab-facebook');
+            const igContent = document.getElementById('social-content-instagram');
+            const fbContent = document.getElementById('social-content-facebook');
+
+            if (platform === 'instagram') {
+                igTab.className = "flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-brand-green text-zinc-950 shadow-lg shadow-brand-green/15";
+                fbTab.className = "flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800";
+                igContent.classList.remove('hidden');
+                fbContent.classList.add('hidden');
+            } else {
+                fbTab.className = "flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-brand-green text-zinc-950 shadow-lg shadow-brand-green/15";
+                igTab.className = "flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800";
+                fbContent.classList.remove('hidden');
+                igContent.classList.add('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        // ================= 諮詢與彈窗控制 =================
+        const modal = document.getElementById('consulting-modal');
+        const consultForm = document.getElementById('consulting-form');
+        const successMsg = document.getElementById('form-success-msg');
+
+        function openConsultingModal() {
+            modal.classList.remove('hidden');
+        }
+
+        function closeConsultingModal() {
+            modal.classList.add('hidden');
+            setTimeout(() => {
+                consultForm.classList.remove('hidden');
+                successMsg.classList.add('hidden');
+                consultForm.reset();
+            }, 300);
+        }
+
+        function handleModalSubmit(event) {
+            event.preventDefault();
+            consultForm.classList.add('hidden');
+            successMsg.classList.remove('hidden');
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            document.getElementById('contact-page-form').classList.add('hidden');
+            document.getElementById('contact-success-msg').classList.remove('hidden');
+        }
+
+        function resetContactForm() {
+            document.getElementById('contact-page-form').reset();
+            document.getElementById('contact-page-form').classList.remove('hidden');
+            document.getElementById('contact-success-msg').classList.add('hidden');
+            navigateTo('home');
+        }
+
+        // 監聽雜湊值變更與載入
+        window.addEventListener('hashchange', handleRoute);
+        window.addEventListener('DOMContentLoaded', () => {
+            handleRoute();
+            applyLanguage();
+            // 自動輪播 (每6秒)
+            setInterval(() => {
+                let next = (currentHeroIndex + 1) % heroFeatures.length;
+                switchHeroFeature(next);
+            }, 6000);
+        });
+    </script>
+</body>
+</html>
